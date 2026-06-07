@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِنَصَّة ثُنَائِيّ | أدوات تفاعلية لطيفة ومسلية</title>
+    <meta name="description" content="منصة ثنائي تقدم أدوات تفاعلية لطيفة لقياس فرق الطول، فرق العمر، كيمياء الأسماء، وتوافق الأبراج بتصميم جذاب وتفاعلي.">
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- background decorative blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-wrapper">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="logo-area">
+                <img src="assets/logo.png" alt="شعار ثنائي" id="app-logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>ثُنَائِيّ <span class="heart-pulse">💖</span></h1>
+                    <p>عالم التفاعلات اللطيفة والمسلية بين القلوب</p>
+                </div>
+            </div>
+            <div class="actions-area">
+                <button id="theme-toggle" class="btn-icon" aria-label="تبديل المظهر">
+                    <!-- Sun Icon -->
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <!-- Moon Icon -->
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-height">
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M19 3v18M5 12h14M12 5l-3 3 6 0-3-3M12 19l-3-3 6 0-3 3"/></svg>
+                <span>فرق الطول</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-age">
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>فرق العمر</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-chemistry">
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span>كيمياء الأسماء</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-zodiac">
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="m12 2 4 4-4 4-4-4Z"/><path d="M12 12v6M12 12 9 9M12 12l3-3"/></svg>
+                <span>الأبراج</span>
+            </button>
+        </nav>
+
+        <!-- MAIN APP CONTAINER -->
+        <main class="main-content">
+
+            <!-- TAB: HEIGHT COMPARATOR -->
+            <section id="tab-height" class="tab-panel active">
+                <div class="panel-layout">
+                    <!-- Inputs Form -->
+                    <div class="panel-inputs glass-card">
+                        <h2 class="card-title">📐 مُحاكِي فرق الطول</h2>
+                        <p class="card-subtitle">أدخل طولك وطول من تحب لرؤية رسم بياني تفاعلي ومقارنتهما معاً!</p>
+                        
+                        <div class="person-inputs">
+                            <!-- Person 1 -->
+                            <div class="input-group-person">
+                                <h3>الشخص الأول</h3>
+                                <div class="form-field">
+                                    <label for="h-name1">الاسم</label>
+                                    <input type="text" id="h-name1" placeholder="مثال: أحمد" value="أحمد">
+                                </div>
+                                <div class="form-field">
+                                    <label for="h-height1">الطول (سم)</label>
+                                    <input type="number" id="h-height1" min="50" max="250" value="180">
+                                </div>
+                                <div class="form-field">
+                                    <label>الأفاتار</label>
+                                    <div class="avatar-select">
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender1" value="boy" checked>
+                                            <span class="avatar-box">👦 ولد</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender1" value="girl">
+                                            <span class="avatar-box">👧 بنت</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender1" value="cat">
+                                            <span class="avatar-box">🐱 قطة</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="separator-line"></div>
+
+                            <!-- Person 2 -->
+                            <div class="input-group-person">
+                                <h3>الشخص الثاني</h3>
+                                <div class="form-field">
+                                    <label for="h-name2">الاسم</label>
+                                    <input type="text" id="h-name2" placeholder="مثال: سارة" value="سارة">
+                                </div>
+                                <div class="form-field">
+                                    <label for="h-height2">الطول (سم)</label>
+                                    <input type="number" id="h-height2" min="50" max="250" value="160">
+                                </div>
+                                <div class="form-field">
+                                    <label>الأفاتار</label>
+                                    <div class="avatar-select">
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender2" value="boy">
+                                            <span class="avatar-box">👦 ولد</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender2" value="girl" checked>
+                                            <span class="avatar-box">👧 بنت</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="h-gender2" value="cat">
+                                            <span class="avatar-box">🐱 قطة</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Visualization -->
+                    <div class="panel-output glass-card height-viz-container">
+                        <h2 class="card-title text-center">المقارنة البصرية</h2>
+                        
+                        <div class="visualization-stage">
+                            <!-- Ruler background -->
+                            <div class="ruler-y">
+                                <span class="ruler-mark" style="bottom: 80%">200 سم</span>
+                                <span class="ruler-mark" style="bottom: 60%">150 سم</span>
+                                <span class="ruler-mark" style="bottom: 40%">100 سم</span>
+                                <span class="ruler-mark" style="bottom: 20%">50 سم</span>
+                            </div>
+
+                            <!-- Avatar 1 container -->
+                            <div class="avatar-wrapper" id="av-wrap-1">
+                                <div class="avatar-name" id="av-name-1">أحمد</div>
+                                <div class="avatar-graphic-box" id="av-graphic-1">
+                                    <!-- Rendered dynamically in js -->
+                                </div>
+                                <div class="avatar-height-label" id="av-height-lbl-1">180 سم</div>
+                            </div>
+
+                            <!-- Height Difference Line / Indicator -->
+                            <div class="diff-indicator-line" id="diff-indicator">
+                                <div class="diff-line"></div>
+                                <div class="diff-badge" id="diff-value">20 سم</div>
+                            </div>
+
+                            <!-- Avatar 2 container -->
+                            <div class="avatar-wrapper" id="av-wrap-2">
+                                <div class="avatar-name" id="av-name-2">سارة</div>
+                                <div class="avatar-graphic-box" id="av-graphic-2">
+                                    <!-- Rendered dynamically in js -->
+                                </div>
+                                <div class="avatar-height-label" id="av-height-lbl-2">160 سم</div>
+                            </div>
+                        </div>
+
+                        <!-- Fun description card -->
+                        <div class="fun-fact-card">
+                            <div class="fun-icon">🎈</div>
+                            <div class="fun-text" id="height-fun-text">تحليل فرق الطول...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: AGE DIFFERENCE -->
+            <section id="tab-age" class="tab-panel">
+                <div class="panel-layout">
+                    <!-- Inputs Form -->
+                    <div class="panel-inputs glass-card">
+                        <h2 class="card-title">⏳ حاسبة فرق العمر الدقيق</h2>
+                        <p class="card-subtitle">ادخل تاريخ ووقت ميلاد كل شخص لحساب فرق السن بالثانية والعد التنازلي لأعياد الميلاد.</p>
+                        
+                        <div class="person-inputs">
+                            <div class="input-group-person">
+                                <h3>الشخص الأول</h3>
+                                <div class="form-field">
+                                    <label for="a-name1">الاسم</label>
+                                    <input type="text" id="a-name1" placeholder="الشخص الأول" value="يوسف">
+                                </div>
+                                <div class="form-field">
+                                    <label for="a-birth1">تاريخ الميلاد</label>
+                                    <input type="date" id="a-birth1" value="1998-05-15">
+                                </div>
+                                <div class="form-field">
+                                    <label for="a-time1">وقت الميلاد (اختياري)</label>
+                                    <input type="time" id="a-time1" value="08:00">
+                                </div>
+                            </div>
+
+                            <div class="separator-line"></div>
+
+                            <div class="input-group-person">
+                                <h3>الشخص الثاني</h3>
+                                <div class="form-field">
+                                    <label for="a-name2">الاسم</label>
+                                    <input type="text" id="a-name2" placeholder="الشخص الثاني" value="ليلى">
+                                </div>
+                                <div class="form-field">
+                                    <label for="a-birth2">تاريخ الميلاد</label>
+                                    <input type="date" id="a-birth2" value="2001-09-22">
+                                </div>
+                                <div class="form-field">
+                                    <label for="a-time2">وقت الميلاد (اختياري)</label>
+                                    <input type="time" id="a-time2" value="14:30">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div class="panel-output glass-card age-output-container">
+                        <h2 class="card-title text-center">تحليل العمر</h2>
+                        
+                        <div class="age-relation-statement" id="age-leader-text">
+                            جاري التحليل...
+                        </div>
+
+                        <!-- Live ticking counters -->
+                        <div class="ticking-counters-grid">
+                            <div class="counter-card">
+                                <span class="counter-num" id="diff-years">0</span>
+                                <span class="counter-label">سنوات</span>
+                            </div>
+                            <div class="counter-card">
+                                <span class="counter-num" id="diff-months">0</span>
+                                <span class="counter-label">أشهر</span>
+                            </div>
+                            <div class="counter-card">
+                                <span class="counter-num" id="diff-days">0</span>
+                                <span class="counter-label">أيام</span>
+                            </div>
+                            <div class="counter-card">
+                                <span class="counter-num" id="diff-hours">0</span>
+                                <span class="counter-label">ساعات</span>
+                            </div>
+                            <div class="counter-card">
+                                <span class="counter-num" id="diff-minutes">0</span>
+                                <span class="counter-label">دقائق</span>
+                            </div>
+                            <div class="counter-card highlight">
+                                <span class="counter-num" id="diff-seconds">0</span>
+                                <span class="counter-label">ثواني</span>
+                            </div>
+                        </div>
+
+                        <div class="next-birthdays-section">
+                            <h3 class="sub-section-title">🎂 العداد التنازلي ليوم الميلاد القادم</h3>
+                            <div class="birthdays-grid">
+                                <div class="bday-countdown-card" id="bday-card-1">
+                                    <div class="bday-person" id="bday-person-name1">يوسف</div>
+                                    <div class="bday-timer" id="bday-timer-1">...</div>
+                                </div>
+                                <div class="bday-countdown-card" id="bday-card-2">
+                                    <div class="bday-person" id="bday-person-name2">ليلى</div>
+                                    <div class="bday-timer" id="bday-timer-2">...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: NAME CHEMISTRY -->
+            <section id="tab-chemistry" class="tab-panel">
+                <div class="panel-layout">
+                    <!-- Inputs Form -->
+                    <div class="panel-inputs glass-card">
+                        <h2 class="card-title">🧪 مقياس كيمياء الأسماء</h2>
+                        <p class="card-subtitle">الأسماء تحمل أسرارها وطاقاتها الخاصة. أدخل اسمين لترى مدى الكيمياء والتوافق الروحي بينكما!</p>
+                        
+                        <div class="chemistry-form">
+                            <div class="chemistry-inputs">
+                                <div class="form-field">
+                                    <label for="c-name1">اسمك الأول</label>
+                                    <input type="text" id="c-name1" placeholder="مثال: ماجد" value="ماجد">
+                                </div>
+                                <div class="spark-icon">💖</div>
+                                <div class="form-field">
+                                    <label for="c-name2">اسم الشريك/الصديق</label>
+                                    <input type="text" id="c-name2" placeholder="مثال: منى" value="منى">
+                                </div>
+                            </div>
+
+                            <button id="btn-calc-chemistry" class="btn-primary">
+                                <span>احسب الكيمياء بيننا! ✨</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div class="panel-output glass-card chemistry-output-container">
+                        <h2 class="card-title text-center">نتيجة الكيمياء</h2>
+                        
+                        <!-- Initial state / Placeholder -->
+                        <div class="chemistry-idle-state" id="chem-idle">
+                            <div class="flask-animation">
+                                <div class="heart-bubble bubble-1">💖</div>
+                                <div class="heart-bubble bubble-2">🌸</div>
+                                <div class="heart-bubble bubble-3">✨</div>
+                                <svg class="flask-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M12 3v11M10 3v11M10 21h4c2.8 0 5-2.2 5-5v-2H5v2c0 2.8 2.2 5 5 5Z"/></svg>
+                            </div>
+                            <p>أدخل الاسمين واضغط على زر الحساب لاكتشاف طاقتكما المتوافقة!</p>
+                        </div>
+
+                        <!-- Processing State -->
+                        <div class="chemistry-loading-state hidden" id="chem-loading">
+                            <div class="love-loader">
+                                <div class="loader-heart"></div>
+                                <div class="loader-particles">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <p>جاري استخراج طاقة الأسماء وتحليل الكيمياء الروحية...</p>
+                        </div>
+
+                        <!-- Result State -->
+                        <div class="chemistry-result-state hidden" id="chem-result">
+                            <div class="circular-progress-bar">
+                                <svg class="progress-svg" viewBox="0 0 100 100">
+                                    <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                    <circle class="progress-circle" id="chem-progress" cx="50" cy="50" r="40"></circle>
+                                </svg>
+                                <div class="progress-value-container">
+                                    <span id="chem-percentage">85%</span>
+                                    <span class="chem-label">توافق</span>
+                                </div>
+                            </div>
+
+                            <div class="result-feedback">
+                                <h3 id="chem-status">توافق كيميائي خارق! 🔥</h3>
+                                <p id="chem-desc">طاقة اسمائكما متناغمة للغاية وتظهر إمكانيات مذهلة لبناء علاقة مليئة بالمرح والتفاهم المتبادل.</p>
+                            </div>
+
+                            <div class="result-action">
+                                <button id="btn-retry-chem" class="btn-text">حساب أسماء أخرى 🔄</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: ZODIAC COMPATIBILITY -->
+            <section id="tab-zodiac" class="tab-panel">
+                <div class="panel-layout">
+                    <!-- Inputs Form -->
+                    <div class="panel-inputs glass-card">
+                        <h2 class="card-title">🌌 توافق الأبراج الفلكية</h2>
+                        <p class="card-subtitle">النجوم تحكي قصة طباعنا. أدخل تاريخ ميلاد كلا الشخصين لمعرفة التوافق الفلكي بينكما.</p>
+                        
+                        <div class="person-inputs">
+                            <div class="input-group-person">
+                                <h3>الشخص الأول</h3>
+                                <div class="form-field">
+                                    <label for="z-name1">الاسم</label>
+                                    <input type="text" id="z-name1" placeholder="الاسم الأول" value="خالد">
+                                </div>
+                                <div class="form-field">
+                                    <label for="z-birth1">تاريخ الميلاد</label>
+                                    <input type="date" id="z-birth1" value="1995-11-12">
+                                </div>
+                            </div>
+
+                            <div class="separator-line"></div>
+
+                            <div class="input-group-person">
+                                <h3>الشخص الثاني</h3>
+                                <div class="form-field">
+                                    <label for="z-name2">الاسم</label>
+                                    <input type="text" id="z-name2" placeholder="الاسم الثاني" value="ريم">
+                                </div>
+                                <div class="form-field">
+                                    <label for="z-birth2">تاريخ الميلاد</label>
+                                    <input type="date" id="z-birth2" value="1997-03-25">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div class="panel-output glass-card zodiac-output-container">
+                        <h2 class="card-title text-center">التحليل الفلكي</h2>
+                        
+                        <div class="zodiac-match-visual">
+                            <div class="zodiac-card" id="zodiac-card-1">
+                                <div class="zodiac-symbol" id="zodiac-sym-1">♏</div>
+                                <div class="zodiac-name-lbl" id="zodiac-name-lbl-1">برج العقرب</div>
+                                <div class="zodiac-element" id="zodiac-elem-1">مائي 💧</div>
+                                <div class="zodiac-owner" id="zodiac-owner-1">خالد</div>
+                            </div>
+                            
+                            <div class="zodiac-vs-spark">
+                                <div class="pulse-ring"></div>
+                                <span class="spark-core">✨</span>
+                                <div class="match-score-pill" id="zodiac-score">88%</div>
+                            </div>
+
+                            <div class="zodiac-card" id="zodiac-card-2">
+                                <div class="zodiac-symbol" id="zodiac-sym-2">♈</div>
+                                <div class="zodiac-name-lbl" id="zodiac-name-lbl-2">برج الحمل</div>
+                                <div class="zodiac-element" id="zodiac-elem-2">ناري 🔥</div>
+                                <div class="zodiac-owner" id="zodiac-owner-2">ريم</div>
+                            </div>
+                        </div>
+
+                        <div class="zodiac-description-card">
+                            <h3 class="zodiac-desc-title" id="zodiac-match-title">العقرب و الحمل: علاقة الشغف والغموض</h3>
+                            <p class="zodiac-desc-text" id="zodiac-match-text">
+                                التوافق بين العقرب المائي والحمل الناري مليء بالإثارة والتحدي. ينجذب الحمل لغموض وجاذبية العقرب، بينما يعجب العقرب بشجاعة واندفاع الحمل. بالرغم من اختلاف طبيعتهما، إلا أنهما قادران على صنع ثنائي لا يُقهر إذا تعلما مهارة التنازل.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>صُنِع بكل 💖 وشغف لمشاركة اللحظات الجميلة © 2026 مِنَصَّة ثُنَائِيّ</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
