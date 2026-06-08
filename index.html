@@ -31,7 +31,14 @@
         <!-- HEADER -->
         <header class="main-header">
             <div class="logo-area">
-                <img src="assets/logo.png" alt="شعار ثنائي" id="app-logo" class="logo-img">
+                <!-- Glowing Self-Contained SVG Logo (No external dependencies) -->
+                <div id="app-logo" class="logo-svg-wrap">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                        <circle cx="38" cy="50" r="28" fill="none" stroke="var(--primary)" stroke-width="8" opacity="0.85" />
+                        <circle cx="62" cy="50" r="28" fill="none" stroke="var(--secondary)" stroke-width="8" opacity="0.85" />
+                        <path d="M50 42c-2.5-4-8-4-10.5-.5-2.5 3.5.5 8.5 10.5 14.5 10-6 13-11 10.5-14.5-2.5-3.5-8-3.5-10.5.5z" fill="var(--primary)" />
+                    </svg>
+                </div>
                 <div class="logo-text">
                     <h1>ثُنَائِيّ <span class="heart-pulse">💖</span></h1>
                     <p>عالم التفاعلات اللطيفة والمسلية بين القلوب</p>

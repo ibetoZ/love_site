@@ -3,6 +3,30 @@
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Polyfill for CanvasRenderingContext2D.roundRect for maximum browser compatibility
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+            if (typeof r === 'undefined') r = 0;
+            if (typeof r === 'number') r = [r, r, r, r];
+            if (r.length === 1) r = [r[0], r[0], r[0], r[0]];
+            if (r.length === 2) r = [r[0], r[1], r[0], r[1]];
+            if (r.length === 3) r = [r[0], r[1], r[2], r[1]];
+            
+            this.beginPath();
+            this.moveTo(x + r[0], y);
+            this.lineTo(x + w - r[1], y);
+            this.quadraticCurveTo(x + w, y, x + w, y + r[1]);
+            this.lineTo(x + w, y + h - r[2]);
+            this.quadraticCurveTo(x + w, y + h, x + w - r[2], y + h);
+            this.lineTo(x + r[3], y + h);
+            this.quadraticCurveTo(x, y + h, x, y + h - r[3]);
+            this.lineTo(x, y + r[0]);
+            this.quadraticCurveTo(x, y, x + r[0], y);
+            this.closePath();
+            return this;
+        };
+    }
+
     // DOM Elements
     const body = document.body;
     const themeToggle = document.getElementById('theme-toggle');
@@ -178,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       TAB SWITCHING SYSTEM
+       TAB SWITCHING SYSTEM WITH CPU OPTIMIZATION
        ========================================== */
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -193,6 +217,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.add('active');
             const targetPanel = document.getElementById(targetTab);
             targetPanel.classList.add('active');
+
+            // 2. CPU Optimization: Clear ticking interval when moving away from Age Tab
+            if (targetTab !== 'tab-age' && ageIntervalId) {
+                clearInterval(ageIntervalId);
+                ageIntervalId = null;
+            }
 
             // Trigger updates if specific tab is opened
             if (targetTab === 'tab-height') {
@@ -1503,7 +1533,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Quiz layout
     updateQuizUI();
-
-    // Run first zodiac check (only once — already called after zodiac listeners)
-    // updateZodiacComparison(); // REMOVED: duplicate call, already called at line ~813
-});
+}); // End of DOMContentLoaded  event listener
+//   --------------------------------------------    ------------------------

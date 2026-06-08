@@ -131,7 +131,7 @@ body {
 }
 
 /* ==========================================
-   LAYOUT WRAPPER
+   LAYOUT WRAPPER & LOGO SYSTEM
    ========================================== */
 
 .app-wrapper {
@@ -142,6 +142,25 @@ body {
     flex-direction: column;
     gap: 24px;
     min-height: 100vh;
+}
+
+.logo-svg-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(255, 94, 151, 0.25);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.logo-svg {
+    width: 100%;
+    height: 100%;
 }
 
 /* ==========================================
@@ -165,16 +184,6 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
-}
-
-.logo-img {
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(255, 94, 151, 0.25);
-    background: white;
-    padding: 4px;
 }
 
 .logo-text h1 {
@@ -1039,7 +1048,6 @@ body.dark-theme .av-skin { fill: #ffd0bb; }
 
 .progress-circle {
     fill: none;
-    stroke: url(#gradient-color); /* Note: dynamic fallback to primary/secondary */
     stroke: var(--primary);
     stroke-width: 8;
     stroke-linecap: round;
@@ -1454,11 +1462,6 @@ body.dark-theme .av-skin { fill: #ffd0bb; }
 
     .main-header {
         padding: 14px 16px;
-    }
-
-    .logo-img {
-        width: 44px;
-        height: 44px;
     }
 
     .logo-text h1 {
