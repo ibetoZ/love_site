@@ -18,6 +18,10 @@
 </head>
 
 <body class="light-theme">
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
     <!-- background decorative blobs -->
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -281,6 +285,9 @@
                                 style="flex: 1; padding: 12px; font-size: 0.95rem;">
                                 <span>تحميل بطاقة المقارنة 📸</span>
                             </button>
+                            <button id="btn-share-height" class="btn-share">
+                                🔗 مشاركة
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -467,7 +474,10 @@
                                     style="width: 100%; padding: 12px; font-size: 0.95rem;">
                                     <span>تحميل بطاقة التوافق 📸</span>
                                 </button>
-                                <button id="btn-retry-chem" class="btn-text">حساب أسماء أخرى 🔄</button>
+                                <div style="display: flex; gap: 10px; width: 100%;">
+                                    <button id="btn-share-chem" class="btn-share" style="flex:1; justify-content:center;">🔗 مشاركة النتيجة</button>
+                                    <button id="btn-retry-chem" class="btn-text">حساب أخرى 🔄</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -546,6 +556,14 @@
                                 العقرب، بينما يعجب العقرب بشجاعة واندفاع الحمل. بالرغم من اختلاف طبيعتهما، إلا أنهما
                                 قادران على صنع ثنائي لا يُقهر إذا تعلما مهارة التنازل.
                             </p>
+                        </div>
+
+                        <!-- Zodiac Export & Share Buttons -->
+                        <div style="display: flex; gap: 10px; margin-top: 8px;">
+                            <button id="btn-export-zodiac" class="btn-primary" style="flex:1; padding: 12px; font-size: 0.9rem;">
+                                <span>تحميل بطاقة الأبراج 📸</span>
+                            </button>
+                            <button id="btn-share-zodiac" class="btn-share">🔗 مشاركة</button>
                         </div>
                     </div>
                 </div>
@@ -653,7 +671,9 @@
                                     id="quiz-result-desc">
                                     أنتما تعرفان تفاصيل بعضكما بدقة رائعة!
                                 </p>
-                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <!-- Answer Review List -->
+                                <div class="quiz-review-list" id="quiz-review-list"></div>
+                                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;">
                                     <button id="btn-export-quiz" class="btn-primary"
                                         style="width: 100%; padding: 12px; font-size: 0.95rem;">
                                         <span>تحميل بطاقة التحدي 📸</span>

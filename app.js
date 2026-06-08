@@ -21,22 +21,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const soundToggle = document.getElementById('sound-toggle');
 
+    /* ==========================================
+       AUDIO SYSTEM — SHARED AUDIO CONTEXT
+       ========================================== */
+    let sharedAudioCtx = null;
+
+    function getAudioCtx() {
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+            sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        // Resume if suspended (browser autoplay policy)
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        return sharedAudioCtx;
+    }
+
     function playTone(freq, type = 'sine', duration = 0.1, volume = 0.1) {
         if (!soundEnabled) return;
         try {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const audioCtx = getAudioCtx();
             const osc = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
-            
+
             osc.type = type;
             osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            
+
             gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
-            
+
             osc.connect(gainNode);
             gainNode.connect(audioCtx.destination);
-            
+
             osc.start();
             osc.stop(audioCtx.currentTime + duration);
         } catch (e) {
@@ -92,6 +106,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================
+       TOAST NOTIFICATION SYSTEM
+       ========================================== */
+    const toastContainer = document.getElementById('toast-container');
+
+    function showToast(message, type = 'info', duration = 3000) {
+        const icons = { error: '⚠️', success: '✅', info: '💡' };
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `<span class="toast-icon">${icons[type] || '💡'}</span><span>${message}</span>`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add('toast-hide');
+            toast.addEventListener('animationend', () => toast.remove(), { once: true });
+        }, duration);
+    }
+
+    /* ==========================================
+       CONFETTI ENGINE
+       ========================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        confettiParticles = [];
+        const colors = ['#ff5e97', '#8a5ef5', '#00d2c4', '#ffdd57', '#ff9d4d', '#7ee8fa'];
+        for (let i = 0; i < 160; i++) {
+            confettiParticles.push({
+                x: Math.random() * confettiCanvas.width,
+                y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                w: Math.random() * 10 + 4,
+                h: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.15,
+                vy: Math.random() * 3 + 2,
+                vx: (Math.random() - 0.5) * 2,
+                opacity: 1,
+            });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti(0);
+    }
+
+    function animateConfetti(elapsed) {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+        confettiParticles.forEach(p => {
+            p.y += p.vy;
+            p.x += p.vx;
+            p.rotation += p.rotSpeed;
+            if (p.y > confettiCanvas.height * 0.6) p.opacity -= 0.02;
+            if (p.opacity > 0 && p.y < confettiCanvas.height) alive = true;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rotation);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+        });
+        if (alive) {
+            confettiAnimId = requestAnimationFrame(() => animateConfetti(elapsed + 1));
+        } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+    }
+
+    /* ==========================================
        TAB SWITCHING SYSTEM
        ========================================== */
     tabButtons.forEach(btn => {
@@ -120,6 +206,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    /* ==========================================
+       URL PARAMS SHARING
+       ========================================== */
+    function buildShareURL(params) {
+        const url = new URL(window.location.href.split('?')[0]);
+        Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+        return url.toString();
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('تم نسخ الرابط! شاركه مع من تحب 💖', 'success');
+        }).catch(() => {
+            showToast('تعذّر نسخ الرابط تلقائياً. يمكنك نسخه يدوياً.', 'info');
+        });
+    }
+
+    // Load shared params on startup
+    function loadURLParams() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.has('h1')) document.getElementById('h-name1').value = p.get('h1');
+        if (p.has('ht1')) document.getElementById('h-height1').value = p.get('ht1');
+        if (p.has('h2')) document.getElementById('h-name2').value = p.get('h2');
+        if (p.has('ht2')) document.getElementById('h-height2').value = p.get('ht2');
+        if (p.has('cn1')) document.getElementById('c-name1').value = p.get('cn1');
+        if (p.has('cn2')) document.getElementById('c-name2').value = p.get('cn2');
+        if (p.has('zn1')) document.getElementById('z-name1').value = p.get('zn1');
+        if (p.has('zn2')) document.getElementById('z-name2').value = p.get('zn2');
+        if (p.has('zb1')) document.getElementById('z-birth1').value = p.get('zb1');
+        if (p.has('zb2')) document.getElementById('z-birth2').value = p.get('zb2');
+    }
+    loadURLParams();
 
     /* ==========================================
        AVATAR SVG TEMPLATES
@@ -539,7 +658,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ageLeaderText.innerHTML = leaderText;
 
         // Clear existing interval to prevent overlapping timers
-        if (ageIntervalId) clearInterval(ageIntervalId);
+        if (ageIntervalId) {
+            clearInterval(ageIntervalId);
+            ageIntervalId = null;
+        }
 
         // Define ticking update
         function tick() {
@@ -563,6 +685,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Run initial tick and start interval
         tick();
         ageIntervalId = setInterval(tick, 1000);
+
+        // Stop interval when tab is hidden (Page Visibility API)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (ageIntervalId) { clearInterval(ageIntervalId); ageIntervalId = null; }
+            } else {
+                if (ageIntervalId === null && aBirth1Input.value && aBirth2Input.value) {
+                    tick();
+                    ageIntervalId = setInterval(tick, 1000);
+                }
+            }
+        }, { once: false });
     }
 
     [aName1Input, aBirth1Input, aTime1Input, aName2Input, aBirth2Input, aTime2Input].forEach(input => {
@@ -604,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const name2 = cName2Input.value.trim().toLowerCase();
 
         if (!name1 || !name2) {
-            alert('الرجاء إدخال الاسمين أولاً لكي نحسب الكيمياء بينهما!');
+            showToast('الرجاء إدخال الاسمين أولاً لكي نحسب الكيمياء بينهما! 💫', 'error');
             return;
         }
 
@@ -663,8 +797,24 @@ document.addEventListener('DOMContentLoaded', () => {
             chemResult.classList.remove('hidden');
             playChime();
 
+            // Confetti for high scores
+            if (score >= 80) launchConfetti();
+
         }, 2000);
     });
+
+    // Share chemistry result
+    const btnShareChem = document.getElementById('btn-share-chem');
+    if (btnShareChem) {
+        btnShareChem.addEventListener('click', () => {
+            playClick();
+            const url = buildShareURL({
+                cn1: cName1Input.value.trim(),
+                cn2: cName2Input.value.trim(),
+            });
+            copyToClipboard(url);
+        });
+    }
 
     btnRetryChem.addEventListener('click', () => {
         playClick();
@@ -812,6 +962,56 @@ document.addEventListener('DOMContentLoaded', () => {
     // Run first zodiac check
     updateZodiacComparison();
 
+    // Zodiac export button
+    const btnExportZodiac = document.getElementById('btn-export-zodiac');
+    if (btnExportZodiac) {
+        btnExportZodiac.addEventListener('click', () => {
+            playClick();
+            const name1 = zName1Input.value.trim() || 'الشخص الأول';
+            const name2 = zName2Input.value.trim() || 'الشخص الثاني';
+            const z1 = getZodiac(zBirth1Input.value);
+            const z2 = getZodiac(zBirth2Input.value);
+            const comp = getElementCompatibility(z1.element, z2.element);
+            exportCard(
+                'بطاقة توافق الأبراج 🌌',
+                `${name1} (${z1.symbol} ${z1.name}) و ${name2} (${z2.symbol} ${z2.name})`,
+                `${comp.score}%`,
+                'توافق فلكي',
+                comp.text
+            );
+        });
+    }
+
+    // Zodiac share button
+    const btnShareZodiac = document.getElementById('btn-share-zodiac');
+    if (btnShareZodiac) {
+        btnShareZodiac.addEventListener('click', () => {
+            playClick();
+            const url = buildShareURL({
+                zn1: zName1Input.value.trim(),
+                zn2: zName2Input.value.trim(),
+                zb1: zBirth1Input.value,
+                zb2: zBirth2Input.value,
+            });
+            copyToClipboard(url);
+        });
+    }
+
+    // Height share button
+    const btnShareHeight = document.getElementById('btn-share-height');
+    if (btnShareHeight) {
+        btnShareHeight.addEventListener('click', () => {
+            playClick();
+            const url = buildShareURL({
+                h1: hName1Input.value.trim(),
+                ht1: hHeight1Input.value,
+                h2: hName2Input.value.trim(),
+                ht2: hHeight2Input.value,
+            });
+            copyToClipboard(url);
+        });
+    }
+
     /* ==========================================
        CARD EXPORT SYSTEM (CANVAS)
        ========================================== */
@@ -941,6 +1141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let metrics = ctx.measureText(testLine);
             let testWidth = metrics.width;
             if (testWidth > maxWidth && n > 0) {
+                ctx.direction = 'rtl'; // ensure RTL for every line
                 ctx.fillText(line, x, currentY);
                 line = words[n] + ' ';
                 currentY += lineHeight;
@@ -948,6 +1149,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 line = testLine;
             }
         }
+        ctx.direction = 'rtl';
         ctx.fillText(line, x, currentY);
     }
 
@@ -993,7 +1195,8 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================
        TRIVIA QUIZ GAME LOGIC
        ========================================== */
-    const QUIZ_QUESTIONS = [
+    // Full question pool — 5 random questions will be picked each game
+    const ALL_QUIZ_QUESTIONS = [
         {
             id: 1,
             question: "ما هي الأكلة المفضلة لدي؟",
@@ -1002,24 +1205,65 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 2,
             question: "ما هو النشاط المفضل لقضاء نهاية الأسبوع؟",
-            options: ["🎬 مشاهدة أفلام ومسلسلات بالمنزل", "🏞️ خروج وتنزّه في الطبيعة والحدائق", "🎮 لعب ألعاب الفيديو", "☕ الجلوس في مقهى هادئ مع كتاب"]
+            options: ["🎬 مشاهدة أفلام بالمنزل", "🏞️ خروج وتنزّه في الطبيعة", "🎮 لعب ألعاب الفيديو", "☕ الجلوس في مقهى مع كتاب"]
         },
         {
             id: 3,
             question: "ما هي صفتي الأبرز برأيك؟",
-            options: ["🧠 الذكاء والهدوء", "🎭 المرح وحب الضحك", "💖 العاطفة وطيبة القلب", "⚡ النشاط والحماس المستمر"]
+            options: ["🧠 الذكاء والهدوء", "🎭 المرح وحب الضحك", "💖 العاطفة وطيبة القلب", "⚡ النشاط والحماس"]
         },
         {
             id: 4,
-            question: "ما هو الشيء الذي يسعدني أكثر من غيره؟",
-            options: ["🎁 الهدايا والمفاجآت اللطيفة", "🗣️ الحديث العميق ومشاركة الأسرار", "✈️ السفر واستكشاف أماكن جديدة", "💤 النوم الطويل والاسترخاء الكافي"]
+            question: "ما هو الشيء الذي يسعدني أكثر؟",
+            options: ["🎁 الهدايا والمفاجآت", "🗣️ الحديث العميق", "✈️ السفر والاستكشاف", "💤 النوم والاسترخاء"]
         },
         {
             id: 5,
-            question: "ما هو فصلي المفضل في السنة؟",
-            options: ["❄️ الشتاء والمطر", "🌸 الربيع والزهور", "🍂 الخريف والرياح الهادئة", "☀️ الصيف والبحر"]
+            question: "ما هو فصلي المفضل؟",
+            options: ["❄️ الشتاء والمطر", "🌸 الربيع والزهور", "🍂 الخريف والرياح", "☀️ الصيف والبحر"]
+        },
+        {
+            id: 6,
+            question: "ما نوع الأفلام الذي أحبه أكثر؟",
+            options: ["🎭 دراما وعاطفي", "😂 كوميدي ومضحك", "🚀 خيال علمي ومغامرة", "😱 رعب وإثارة"]
+        },
+        {
+            id: 7,
+            question: "ما هو حيواني المفضل؟",
+            options: ["🐱 قطة", "🐶 كلب", "🐰 أرنب", "🐟 سمكة في حوض"]
+        },
+        {
+            id: 8,
+            question: "كيف أفضل قضاء يوم إجازتي المثالي؟",
+            options: ["🏖️ على شاطئ البحر", "🏕️ في رحلة تخييم", "🛋️ في المنزل براحة تامة", "🏙️ استكشاف مدينة جديدة"]
+        },
+        {
+            id: 9,
+            question: "ما هو مشروبي المفضل؟",
+            options: ["☕ قهوة", "🍵 شاي", "🧃 عصير طازج", "💧 ماء فقط"]
+        },
+        {
+            id: 10,
+            question: "متى أكون في أفضل حالاتي؟",
+            options: ["🌅 في الصباح الباكر", "☀️ في النهار", "🌆 في المساء", "🌙 في الليل"]
+        },
+        {
+            id: 11,
+            question: "ما هو أسلوبي في التعامل مع المشاكل؟",
+            options: ["🧩 أحلها بهدوء وتفكير", "💬 أتحدث عنها مع أحد", "🏃 أعمل ولا أفكر كثيراً", "😴 أنام ثم أفكر"]
+        },
+        {
+            id: 12,
+            question: "ما هو تطبيقي المفضل على الهاتف؟",
+            options: ["📸 تطبيقات الصور والفيديو", "🎵 تطبيقات الموسيقى", "🎮 ألعاب", "📚 قراءة وأخبار"]
         }
     ];
+
+    // Pick 5 random non-repeating questions from pool
+    function pickRandomQuestions(count = 5) {
+        const shuffled = [...ALL_QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, count);
+    }
 
     let quizState = 'setup'; // setup, answering, transition, guessing, result
     let player1Name = 'المُجيب';
@@ -1028,6 +1272,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let player1Answers = [];
     let player2Guesses = [];
     let correctCount = 0;
+    let QUIZ_QUESTIONS = []; // active questions for current game
+    let scoreCalculated = false; // guard against recalculating
 
     const quizSetupCard = document.getElementById('quiz-setup-card');
     const quizGameCard = document.getElementById('quiz-game-card');
@@ -1101,8 +1347,12 @@ document.addEventListener('DOMContentLoaded', () => {
             stateResult.classList.remove('hidden');
             quizProgressFill.style.width = '100%';
 
-            calculateScore();
-            playVictoryChime();
+            // Only calculate & animate once per game
+            if (!scoreCalculated) {
+                scoreCalculated = true;
+                calculateScore();
+                playVictoryChime();
+            }
         }
     }
 
@@ -1159,10 +1409,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let status = '';
         let desc = '';
 
-        if (correctCount === 5) {
+        if (correctCount === QUIZ_QUESTIONS.length) {
             status = 'توافق كلي وانسجام روحي خارق! 🏆💖';
             desc = `أنتما متطابقان تماماً في التفكير! ${player2Name} يعرف كل شاردة وواردة عن تفضيلات وطباع ${player1Name}. علاقة استثنائية!`;
-        } else if (correctCount >= 3) {
+            launchConfetti();
+        } else if (correctCount >= Math.ceil(QUIZ_QUESTIONS.length * 0.6)) {
             status = 'معرفة ممتازة وتوافق عالٍ! ✨👍';
             desc = `أنتما تفهمان بعضكما بشكل رائع جداً. يعرف ${player2Name} تفضيلات ${player1Name} في معظم الأمور الحياتية.`;
         } else if (correctCount >= 1) {
@@ -1175,6 +1426,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         quizResultStatus.textContent = status;
         quizResultDesc.textContent = desc;
+
+        // Render answer review breakdown
+        const reviewList = document.getElementById('quiz-review-list');
+        if (reviewList) {
+            reviewList.innerHTML = '';
+            QUIZ_QUESTIONS.forEach((q, i) => {
+                const isCorrect = player1Answers[i] === player2Guesses[i];
+                const item = document.createElement('div');
+                item.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+                item.innerHTML = `
+                    <div class="review-question">${isCorrect ? '✅' : '❌'} ${q.question}</div>
+                    <div class="review-answers">
+                        <div class="review-answer-row p1">
+                            <span class="review-label">${player1Name}</span>
+                            <span>${q.options[player1Answers[i]] || '—'}</span>
+                        </div>
+                        <div class="review-answer-row p2">
+                            <span class="review-label">${player2Name}</span>
+                            <span>${q.options[player2Guesses[i]] || '—'}</span>
+                        </div>
+                    </div>`;
+                reviewList.appendChild(item);
+            });
+        }
     }
 
     if (btnStartQuiz) {
@@ -1182,12 +1457,16 @@ document.addEventListener('DOMContentLoaded', () => {
             playClick();
             player1Name = qName1Input.value.trim() || 'الطرف الأول';
             player2Name = qName2Input.value.trim() || 'الطرف الثاني';
-            
+
+            // Pick fresh random questions for this game
+            QUIZ_QUESTIONS = pickRandomQuestions(5);
+
             quizState = 'answering';
             currentQuestionIndex = 0;
             player1Answers = [];
             player2Guesses = [];
-            
+            scoreCalculated = false;
+
             updateQuizUI();
         });
     }
@@ -1205,6 +1484,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btnRestartQuiz.addEventListener('click', () => {
             playClick();
             quizState = 'setup';
+            scoreCalculated = false;
+            const reviewList = document.getElementById('quiz-review-list');
+            if (reviewList) reviewList.innerHTML = '';
             updateQuizUI();
         });
     }
@@ -1222,6 +1504,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Quiz layout
     updateQuizUI();
 
-    // Run first zodiac check
-    updateZodiacComparison();
+    // Run first zodiac check (only once — already called after zodiac listeners)
+    // updateZodiacComparison(); // REMOVED: duplicate call, already called at line ~813
 });
