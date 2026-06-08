@@ -633,9 +633,9 @@ input[type="time"]:focus {
 /* SVG Chibi Parts */
 .av-skin { fill: #ffd8c5; transition: fill 0.3s; }
 .av-blush { fill: #ff9d9d; opacity: 0.4; }
-.av-hair { fill: #4a3728; }
+.av-hair { fill: var(--hair-color, #4a3728); transition: fill 0.3s; }
 .av-eyes { fill: #201a15; }
-.av-shirt { fill: var(--primary); }
+.av-shirt { fill: var(--shirt-color, var(--primary)); transition: fill 0.3s; }
 .av-pants { fill: #526f8d; }
 .av-shoes { fill: #333; }
 
@@ -1355,4 +1355,138 @@ body.dark-theme .av-skin { fill: #ffd0bb; }
         font-size: 0.85rem;
         padding: 2px 8px;
     }
+}
+
+/* Sound Toggle Display */
+body.sound-on .icon-volume-mute { display: none; }
+body.sound-on .icon-volume-on { display: block; }
+body.sound-off .icon-volume-mute { display: block; }
+body.sound-off .icon-volume-on { display: none; }
+
+/* Custom Color Pickers */
+.color-pickers-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+.color-picker-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--input-bg);
+    border: 2px solid var(--input-border);
+    border-radius: 12px;
+    padding: 6px 12px;
+    transition: all 0.3s;
+}
+.color-picker-wrapper:focus-within {
+    border-color: var(--input-focus-border);
+    box-shadow: var(--input-focus-shadow);
+}
+.color-picker-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+.custom-color-input {
+    border: none;
+    outline: none;
+    background: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    -webkit-appearance: none;
+}
+.custom-color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.custom-color-input::-webkit-color-swatch {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Glass Select Dropdown */
+.glass-select {
+    background: var(--input-bg);
+    border: 2px solid var(--input-border);
+    color: var(--text-main);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5ef5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 16px;
+    padding-left: 40px;
+}
+body.dark-theme .glass-select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239d76ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+.glass-select:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: var(--input-focus-shadow);
+}
+
+/* Quiz UI Components */
+.quiz-option-btn {
+    background: var(--input-bg);
+    border: 2px solid var(--input-border);
+    color: var(--text-main);
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+    outline: none;
+}
+.quiz-option-btn:hover {
+    background: var(--secondary-light);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+.quiz-option-btn:active {
+    transform: translateY(0);
+}
+
+/* Stacking objects layout for Height Comparator */
+.emoji-stack-container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    width: 80px;
+    overflow: visible;
+    position: relative;
+    bottom: 0;
+}
+.stacked-emoji-item {
+    font-size: 2.2rem;
+    line-height: 1.0;
+    margin-bottom: -5px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: scaleIn 0.3s ease-out;
+}
+@keyframes scaleIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* General Utilities */
+.hidden {
+    display: none !important;
 }

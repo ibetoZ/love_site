@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مِنَصَّة ثُنَائِيّ | أدوات تفاعلية لطيفة ومسلية</title>
-    <meta name="description" content="منصة ثنائي تقدم أدوات تفاعلية لطيفة لقياس فرق الطول، فرق العمر، كيمياء الأسماء، وتوافق الأبراج بتصميم جذاب وتفاعلي.">
+    <meta name="description"
+        content="منصة ثنائي تقدم أدوات تفاعلية لطيفة لقياس فرق الطول، فرق العمر، كيمياء الأسماء، وتوافق الأبراج بتصميم جذاب وتفاعلي.">
     <!-- Google Fonts: Tajawal & Cairo -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="light-theme">
     <!-- background decorative blobs -->
     <div class="blob blob-1"></div>
@@ -28,12 +33,35 @@
                     <p>عالم التفاعلات اللطيفة والمسلية بين القلوب</p>
                 </div>
             </div>
-            <div class="actions-area">
+            <div class="actions-area" style="display: flex; gap: 10px;">
+                <button id="sound-toggle" class="btn-icon" aria-label="تبديل الصوت">
+                    <!-- Volume High Icon -->
+                    <svg class="icon-volume-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    </svg>
+                    <!-- Volume Mute Icon -->
+                    <svg class="icon-volume-mute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                </button>
                 <button id="theme-toggle" class="btn-icon" aria-label="تبديل المظهر">
                     <!-- Sun Icon -->
-                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
                     <!-- Moon Icon -->
-                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
                 </button>
             </div>
         </header>
@@ -41,20 +69,44 @@
         <!-- NAVIGATION TABS -->
         <nav class="nav-tabs">
             <button class="tab-btn active" data-tab="tab-height">
-                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M19 3v18M5 12h14M12 5l-3 3 6 0-3-3M12 19l-3-3 6 0-3 3"/></svg>
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M5 3v18M19 3v18M5 12h14M12 5l-3 3 6 0-3-3M12 19l-3-3 6 0-3 3" />
+                </svg>
                 <span>فرق الطول</span>
             </button>
             <button class="tab-btn" data-tab="tab-age">
-                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
                 <span>فرق العمر</span>
             </button>
             <button class="tab-btn" data-tab="tab-chemistry">
-                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
                 <span>كيمياء الأسماء</span>
             </button>
             <button class="tab-btn" data-tab="tab-zodiac">
-                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="m12 2 4 4-4 4-4-4Z"/><path d="M12 12v6M12 12 9 9M12 12l3-3"/></svg>
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
+                    <path d="m12 2 4 4-4 4-4-4Z" />
+                    <path d="M12 12v6M12 12 9 9M12 12l3-3" />
+                </svg>
                 <span>الأبراج</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-quiz">
+                <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 11 3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+                <span>اختبار ثنائي</span>
             </button>
         </nav>
 
@@ -68,18 +120,31 @@
                     <div class="panel-inputs glass-card">
                         <h2 class="card-title">📐 مُحاكِي فرق الطول</h2>
                         <p class="card-subtitle">أدخل طولك وطول من تحب لرؤية رسم بياني تفاعلي ومقارنتهما معاً!</p>
-                        
+
+                        <div class="form-field comparison-type-field" style="margin-bottom: 20px;">
+                            <label for="h-compare-type">المقارنة مع:</label>
+                            <select id="h-compare-type" class="glass-select">
+                                <option value="person2" selected>الشخص الثاني 👥</option>
+                                <option value="duck">🦆 بطة مطاطية (15 سم)</option>
+                                <option value="coffee">☕ كوب قهوة (12 سم)</option>
+                                <option value="soda">🥫 علبة صودا (12 سم)</option>
+                                <option value="penguin">🐧 بطريق لطيف (60 سم)</option>
+                                <option value="dino">🦖 ديناصور تي ريكس (400 سم)</option>
+                                <option value="burj">🗼 برج خليفة (82800 سم)</option>
+                            </select>
+                        </div>
+
                         <div class="person-inputs">
                             <!-- Person 1 -->
                             <div class="input-group-person">
                                 <h3>الشخص الأول</h3>
                                 <div class="form-field">
                                     <label for="h-name1">الاسم</label>
-                                    <input type="text" id="h-name1" placeholder="مثال: أحمد" value="أحمد">
+                                    <input type="text" id="h-name1" placeholder="مثال: بيبو" value="بيبو">
                                 </div>
                                 <div class="form-field">
                                     <label for="h-height1">الطول (سم)</label>
-                                    <input type="number" id="h-height1" min="50" max="250" value="180">
+                                    <input type="number" id="h-height1" min="50" max="250" value="178">
                                 </div>
                                 <div class="form-field">
                                     <label>الأفاتار</label>
@@ -98,36 +163,68 @@
                                         </label>
                                     </div>
                                 </div>
+                                <div class="form-field av-custom-colors">
+                                    <label>تخصيص الألوان</label>
+                                    <div class="color-pickers-group">
+                                        <div class="color-picker-wrapper">
+                                            <span class="color-picker-label">💇 الشعر</span>
+                                            <input type="color" id="h-hair-color1" value="#4a3728"
+                                                class="custom-color-input">
+                                        </div>
+                                        <div class="color-picker-wrapper">
+                                            <span class="color-picker-label">👕 الملابس</span>
+                                            <input type="color" id="h-shirt-color1" value="#ff5e97"
+                                                class="custom-color-input">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="separator-line"></div>
+                            <!-- Person 2 Container (can be hidden dynamically) -->
+                            <div id="person2-inputs-wrapper">
+                                <div class="separator-line"></div>
 
-                            <!-- Person 2 -->
-                            <div class="input-group-person">
-                                <h3>الشخص الثاني</h3>
-                                <div class="form-field">
-                                    <label for="h-name2">الاسم</label>
-                                    <input type="text" id="h-name2" placeholder="مثال: سارة" value="سارة">
-                                </div>
-                                <div class="form-field">
-                                    <label for="h-height2">الطول (سم)</label>
-                                    <input type="number" id="h-height2" min="50" max="250" value="160">
-                                </div>
-                                <div class="form-field">
-                                    <label>الأفاتار</label>
-                                    <div class="avatar-select">
-                                        <label class="avatar-option">
-                                            <input type="radio" name="h-gender2" value="boy">
-                                            <span class="avatar-box">👦 ولد</span>
-                                        </label>
-                                        <label class="avatar-option">
-                                            <input type="radio" name="h-gender2" value="girl" checked>
-                                            <span class="avatar-box">👧 بنت</span>
-                                        </label>
-                                        <label class="avatar-option">
-                                            <input type="radio" name="h-gender2" value="cat">
-                                            <span class="avatar-box">🐱 قطة</span>
-                                        </label>
+                                <div class="input-group-person">
+                                    <h3>الشخص الثاني</h3>
+                                    <div class="form-field">
+                                        <label for="h-name2">الاسم</label>
+                                        <input type="text" id="h-name2" placeholder="مثال: زهرة" value="زهرة">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="h-height2">الطول (سم)</label>
+                                        <input type="number" id="h-height2" min="50" max="250" value="155">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>الأفاتار</label>
+                                        <div class="avatar-select">
+                                            <label class="avatar-option">
+                                                <input type="radio" name="h-gender2" value="boy">
+                                                <span class="avatar-box">👦 ولد</span>
+                                            </label>
+                                            <label class="avatar-option">
+                                                <input type="radio" name="h-gender2" value="girl" checked>
+                                                <span class="avatar-box">👧 بنت</span>
+                                            </label>
+                                            <label class="avatar-option">
+                                                <input type="radio" name="h-gender2" value="cat">
+                                                <span class="avatar-box">🐱 قطة</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-field av-custom-colors">
+                                        <label>تخصيص الألوان</label>
+                                        <div class="color-pickers-group">
+                                            <div class="color-picker-wrapper">
+                                                <span class="color-picker-label">💇 الشعر</span>
+                                                <input type="color" id="h-hair-color2" value="#4a3728"
+                                                    class="custom-color-input">
+                                            </div>
+                                            <div class="color-picker-wrapper">
+                                                <span class="color-picker-label">👕 الملابس</span>
+                                                <input type="color" id="h-shirt-color2" value="#8a5ef5"
+                                                    class="custom-color-input">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -137,7 +234,7 @@
                     <!-- Output Visualization -->
                     <div class="panel-output glass-card height-viz-container">
                         <h2 class="card-title text-center">المقارنة البصرية</h2>
-                        
+
                         <div class="visualization-stage">
                             <!-- Ruler background -->
                             <div class="ruler-y">
@@ -149,26 +246,26 @@
 
                             <!-- Avatar 1 container -->
                             <div class="avatar-wrapper" id="av-wrap-1">
-                                <div class="avatar-name" id="av-name-1">أحمد</div>
+                                <div class="avatar-name" id="av-name-1">بيبو</div>
                                 <div class="avatar-graphic-box" id="av-graphic-1">
                                     <!-- Rendered dynamically in js -->
                                 </div>
-                                <div class="avatar-height-label" id="av-height-lbl-1">180 سم</div>
+                                <div class="avatar-height-label" id="av-height-lbl-1">178 سم</div>
                             </div>
 
                             <!-- Height Difference Line / Indicator -->
                             <div class="diff-indicator-line" id="diff-indicator">
                                 <div class="diff-line"></div>
-                                <div class="diff-badge" id="diff-value">20 سم</div>
+                                <div class="diff-badge" id="diff-value">23 سم</div>
                             </div>
 
                             <!-- Avatar 2 container -->
                             <div class="avatar-wrapper" id="av-wrap-2">
-                                <div class="avatar-name" id="av-name-2">سارة</div>
+                                <div class="avatar-name" id="av-name-2">زهرة</div>
                                 <div class="avatar-graphic-box" id="av-graphic-2">
                                     <!-- Rendered dynamically in js -->
                                 </div>
-                                <div class="avatar-height-label" id="av-height-lbl-2">160 سم</div>
+                                <div class="avatar-height-label" id="av-height-lbl-2">155 سم</div>
                             </div>
                         </div>
 
@@ -176,6 +273,14 @@
                         <div class="fun-fact-card">
                             <div class="fun-icon">🎈</div>
                             <div class="fun-text" id="height-fun-text">تحليل فرق الطول...</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="result-actions" style="margin-top: 15px; width: 100%; display: flex; gap: 10px;">
+                            <button id="btn-export-height" class="btn-primary"
+                                style="flex: 1; padding: 12px; font-size: 0.95rem;">
+                                <span>تحميل بطاقة المقارنة 📸</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -187,14 +292,15 @@
                     <!-- Inputs Form -->
                     <div class="panel-inputs glass-card">
                         <h2 class="card-title">⏳ حاسبة فرق العمر الدقيق</h2>
-                        <p class="card-subtitle">ادخل تاريخ ووقت ميلاد كل شخص لحساب فرق السن بالثانية والعد التنازلي لأعياد الميلاد.</p>
-                        
+                        <p class="card-subtitle">ادخل تاريخ ووقت ميلاد كل شخص لحساب فرق السن بالثانية والعد التنازلي
+                            لأعياد الميلاد.</p>
+
                         <div class="person-inputs">
                             <div class="input-group-person">
                                 <h3>الشخص الأول</h3>
                                 <div class="form-field">
                                     <label for="a-name1">الاسم</label>
-                                    <input type="text" id="a-name1" placeholder="الشخص الأول" value="يوسف">
+                                    <input type="text" id="a-name1" placeholder="الشخص الأول" value="الريس">
                                 </div>
                                 <div class="form-field">
                                     <label for="a-birth1">تاريخ الميلاد</label>
@@ -229,7 +335,7 @@
                     <!-- Output Area -->
                     <div class="panel-output glass-card age-output-container">
                         <h2 class="card-title text-center">تحليل العمر</h2>
-                        
+
                         <div class="age-relation-statement" id="age-leader-text">
                             جاري التحليل...
                         </div>
@@ -266,7 +372,7 @@
                             <h3 class="sub-section-title">🎂 العداد التنازلي ليوم الميلاد القادم</h3>
                             <div class="birthdays-grid">
                                 <div class="bday-countdown-card" id="bday-card-1">
-                                    <div class="bday-person" id="bday-person-name1">يوسف</div>
+                                    <div class="bday-person" id="bday-person-name1">الريس</div>
                                     <div class="bday-timer" id="bday-timer-1">...</div>
                                 </div>
                                 <div class="bday-countdown-card" id="bday-card-2">
@@ -285,18 +391,19 @@
                     <!-- Inputs Form -->
                     <div class="panel-inputs glass-card">
                         <h2 class="card-title">🧪 مقياس كيمياء الأسماء</h2>
-                        <p class="card-subtitle">الأسماء تحمل أسرارها وطاقاتها الخاصة. أدخل اسمين لترى مدى الكيمياء والتوافق الروحي بينكما!</p>
-                        
+                        <p class="card-subtitle">الأسماء تحمل أسرارها وطاقاتها الخاصة. أدخل اسمين لترى مدى الكيمياء
+                            والتوافق الروحي بينكما!</p>
+
                         <div class="chemistry-form">
                             <div class="chemistry-inputs">
                                 <div class="form-field">
                                     <label for="c-name1">اسمك الأول</label>
-                                    <input type="text" id="c-name1" placeholder="مثال: ماجد" value="ماجد">
+                                    <input type="text" id="c-name1" placeholder="مثال: بيبو" value="بيبو">
                                 </div>
                                 <div class="spark-icon">💖</div>
                                 <div class="form-field">
                                     <label for="c-name2">اسم الشريك/الصديق</label>
-                                    <input type="text" id="c-name2" placeholder="مثال: منى" value="منى">
+                                    <input type="text" id="c-name2" placeholder="مثال: زهرة" value="زهرة">
                                 </div>
                             </div>
 
@@ -309,14 +416,17 @@
                     <!-- Output Area -->
                     <div class="panel-output glass-card chemistry-output-container">
                         <h2 class="card-title text-center">نتيجة الكيمياء</h2>
-                        
+
                         <!-- Initial state / Placeholder -->
                         <div class="chemistry-idle-state" id="chem-idle">
                             <div class="flask-animation">
                                 <div class="heart-bubble bubble-1">💖</div>
                                 <div class="heart-bubble bubble-2">🌸</div>
                                 <div class="heart-bubble bubble-3">✨</div>
-                                <svg class="flask-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M12 3v11M10 3v11M10 21h4c2.8 0 5-2.2 5-5v-2H5v2c0 2.8 2.2 5 5 5Z"/></svg>
+                                <svg class="flask-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 3h12M12 3v11M10 3v11M10 21h4c2.8 0 5-2.2 5-5v-2H5v2c0 2.8 2.2 5 5 5Z" />
+                                </svg>
                             </div>
                             <p>أدخل الاسمين واضغط على زر الحساب لاكتشاف طاقتكما المتوافقة!</p>
                         </div>
@@ -347,10 +457,16 @@
 
                             <div class="result-feedback">
                                 <h3 id="chem-status">توافق كيميائي خارق! 🔥</h3>
-                                <p id="chem-desc">طاقة اسمائكما متناغمة للغاية وتظهر إمكانيات مذهلة لبناء علاقة مليئة بالمرح والتفاهم المتبادل.</p>
+                                <p id="chem-desc">طاقة اسمائكما متناغمة للغاية وتظهر إمكانيات مذهلة لبناء علاقة مليئة
+                                    بالمرح والتفاهم المتبادل.</p>
                             </div>
 
-                            <div class="result-action">
+                            <div class="result-action-group"
+                                style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 15px;">
+                                <button id="btn-export-chem" class="btn-primary"
+                                    style="width: 100%; padding: 12px; font-size: 0.95rem;">
+                                    <span>تحميل بطاقة التوافق 📸</span>
+                                </button>
                                 <button id="btn-retry-chem" class="btn-text">حساب أسماء أخرى 🔄</button>
                             </div>
                         </div>
@@ -364,8 +480,9 @@
                     <!-- Inputs Form -->
                     <div class="panel-inputs glass-card">
                         <h2 class="card-title">🌌 توافق الأبراج الفلكية</h2>
-                        <p class="card-subtitle">النجوم تحكي قصة طباعنا. أدخل تاريخ ميلاد كلا الشخصين لمعرفة التوافق الفلكي بينكما.</p>
-                        
+                        <p class="card-subtitle">النجوم تحكي قصة طباعنا. أدخل تاريخ ميلاد كلا الشخصين لمعرفة التوافق
+                            الفلكي بينكما.</p>
+
                         <div class="person-inputs">
                             <div class="input-group-person">
                                 <h3>الشخص الأول</h3>
@@ -398,7 +515,7 @@
                     <!-- Output Area -->
                     <div class="panel-output glass-card zodiac-output-container">
                         <h2 class="card-title text-center">التحليل الفلكي</h2>
-                        
+
                         <div class="zodiac-match-visual">
                             <div class="zodiac-card" id="zodiac-card-1">
                                 <div class="zodiac-symbol" id="zodiac-sym-1">♏</div>
@@ -406,7 +523,7 @@
                                 <div class="zodiac-element" id="zodiac-elem-1">مائي 💧</div>
                                 <div class="zodiac-owner" id="zodiac-owner-1">خالد</div>
                             </div>
-                            
+
                             <div class="zodiac-vs-spark">
                                 <div class="pulse-ring"></div>
                                 <span class="spark-core">✨</span>
@@ -422,10 +539,129 @@
                         </div>
 
                         <div class="zodiac-description-card">
-                            <h3 class="zodiac-desc-title" id="zodiac-match-title">العقرب و الحمل: علاقة الشغف والغموض</h3>
+                            <h3 class="zodiac-desc-title" id="zodiac-match-title">العقرب و الحمل: علاقة الشغف والغموض
+                            </h3>
                             <p class="zodiac-desc-text" id="zodiac-match-text">
-                                التوافق بين العقرب المائي والحمل الناري مليء بالإثارة والتحدي. ينجذب الحمل لغموض وجاذبية العقرب، بينما يعجب العقرب بشجاعة واندفاع الحمل. بالرغم من اختلاف طبيعتهما، إلا أنهما قادران على صنع ثنائي لا يُقهر إذا تعلما مهارة التنازل.
+                                التوافق بين العقرب المائي والحمل الناري مليء بالإثارة والتحدي. ينجذب الحمل لغموض وجاذبية
+                                العقرب، بينما يعجب العقرب بشجاعة واندفاع الحمل. بالرغم من اختلاف طبيعتهما، إلا أنهما
+                                قادران على صنع ثنائي لا يُقهر إذا تعلما مهارة التنازل.
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: TRIVIA QUIZ -->
+            <section id="tab-quiz" class="tab-panel">
+                <div class="panel-layout">
+                    <!-- Inputs Form (Setup & Players) -->
+                    <div class="panel-inputs glass-card" id="quiz-setup-card">
+                        <h2 class="card-title">🎮 اختبار مدى المعرفة التفاعلي</h2>
+                        <p class="card-subtitle">اختبروا مدى معرفة بعضكم البعض! سيقوم الطرف الأول بالإجابة على أسئلة
+                            عنه، ثم يأتي الطرف الثاني ليحاول تخمينها.</p>
+
+                        <div class="quiz-names-inputs">
+                            <div class="form-field">
+                                <label for="q-name1">اسم الطرف الأول (المُجيب)</label>
+                                <input type="text" id="q-name1" placeholder="مثال: أحمد" value="أحمد">
+                            </div>
+                            <div class="form-field" style="margin-top: 15px;">
+                                <label for="q-name2">اسم الطرف الثاني (المُخمّن)</label>
+                                <input type="text" id="q-name2" placeholder="مثال: سارة" value="سارة">
+                            </div>
+                            <button id="btn-start-quiz" class="btn-primary" style="width: 100%; margin-top: 20px;">
+                                <span>ابدأ الاختبار الآن! 🚀</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Quiz Card -->
+                    <div class="panel-output glass-card quiz-game-container" id="quiz-game-card">
+                        <h2 class="card-title text-center" id="quiz-game-title">لعبة التوافق المعرفي</h2>
+
+                        <!-- Step indicator / progress -->
+                        <div class="quiz-progress-bar"
+                            style="margin-top: 15px; margin-bottom: 20px; height: 6px; background: rgba(0,0,0,0.05); border-radius: 3px; overflow: hidden; width: 100%;">
+                            <div class="quiz-progress-fill" id="quiz-progress-fill"
+                                style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease;">
+                            </div>
+                        </div>
+
+                        <!-- Game play box -->
+                        <div class="quiz-play-box" id="quiz-play-box">
+                            <!-- State 1: Idle instructions -->
+                            <div id="quiz-state-idle" class="quiz-state">
+                                <div class="quiz-intro-graphic"
+                                    style="font-size: 4rem; text-align: center; margin-bottom: 15px;">
+                                    🎯
+                                </div>
+                                <p
+                                    style="text-align: center; font-weight: 600; line-height: 1.6; color: var(--text-main);">
+                                    اضغط على زر البدء لتهيئة الأسئلة. سيقوم الطرف الأول أولاً بملء الإجابات سراً، ثم
+                                    يحين دور الطرف الثاني لتخمينها!
+                                </p>
+                            </div>
+
+                            <!-- State 2: Answering questions -->
+                            <div id="quiz-state-questions" class="quiz-state hidden">
+                                <div class="question-header" style="margin-bottom: 20px; text-align: center;">
+                                    <span class="question-badge" id="question-number-badge"
+                                        style="background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 10px;">سؤال
+                                        1 من 5</span>
+                                    <h3 id="question-text" class="question-title"
+                                        style="font-family: var(--font-heading); color: var(--secondary); margin-bottom: 6px;">
+                                        ما هو طعامي المفضل؟</h3>
+                                    <p class="question-instructions" id="question-instructions"
+                                        style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">أجب سراً
+                                        يا أحمد</p>
+                                </div>
+                                <div class="quiz-options-list" id="quiz-options-list"
+                                    style="display: flex; flex-direction: column; gap: 10px;">
+                                    <!-- Options will be rendered dynamically here -->
+                                </div>
+                            </div>
+
+                            <!-- State 3: Pass phone/turn transition -->
+                            <div id="quiz-state-transition" class="quiz-state hidden">
+                                <div class="transition-graphic"
+                                    style="font-size: 4rem; text-align: center; margin-bottom: 15px;">
+                                    📲
+                                </div>
+                                <h3 style="text-align: center; font-family: var(--font-heading); color: var(--primary); margin-bottom: 10px;"
+                                    id="quiz-transition-title">دور سارة الآن!</h3>
+                                <p
+                                    style="text-align: center; font-weight: 600; line-height: 1.6; margin-bottom: 20px; color: var(--text-main);">
+                                    قم بتمرير الهاتف إلى الطرف الثاني لتخمين إجابات الطرف الأول! لا تغش! 😉
+                                </p>
+                                <button id="btn-continue-guess" class="btn-primary" style="width: 100%;">
+                                    <span>أنا جاهز للتخمين! 👀</span>
+                                </button>
+                            </div>
+
+                            <!-- State 4: Score / Result -->
+                            <div id="quiz-state-result" class="quiz-state hidden">
+                                <div class="quiz-score-circle"
+                                    style="margin: 0 auto 20px auto; width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--primary-light);">
+                                    <span id="quiz-score-value"
+                                        style="font-size: 2.2rem; font-weight: 800; color: var(--primary);">4/5</span>
+                                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">إجابات
+                                        صحيحة</span>
+                                </div>
+                                <h3 style="text-align: center; font-family: var(--font-heading); color: var(--secondary); margin-bottom: 10px;"
+                                    id="quiz-result-status">انسجام مذهل!</h3>
+                                <p style="text-align: center; font-weight: 600; line-height: 1.6; margin-bottom: 20px; color: var(--text-main);"
+                                    id="quiz-result-desc">
+                                    أنتما تعرفان تفاصيل بعضكما بدقة رائعة!
+                                </p>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <button id="btn-export-quiz" class="btn-primary"
+                                        style="width: 100%; padding: 12px; font-size: 0.95rem;">
+                                        <span>تحميل بطاقة التحدي 📸</span>
+                                    </button>
+                                    <button id="btn-restart-quiz" class="btn-text" style="align-self: center;">إعادة
+                                        الاختبار 🔄</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -441,4 +677,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

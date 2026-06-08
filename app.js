@@ -10,18 +10,84 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabPanels = document.querySelectorAll('.tab-panel');
 
     /* ==========================================
-       THEME SYSTEM (LIGHT/DARK)
+       THEME SYSTEM (LIGHT/DARK) & SOUND SYSTEM
        ========================================== */
     const savedTheme = localStorage.getItem('thunaee-theme') || 'light-theme';
     body.className = savedTheme;
 
+    // Sound state initialization
+    let soundEnabled = localStorage.getItem('thunaee-sound') !== 'false';
+    body.classList.add(soundEnabled ? 'sound-on' : 'sound-off');
+
+    const soundToggle = document.getElementById('sound-toggle');
+
+    function playTone(freq, type = 'sine', duration = 0.1, volume = 0.1) {
+        if (!soundEnabled) return;
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+            console.error("Audio error", e);
+        }
+    }
+
+    function playClick() {
+        playTone(600, 'sine', 0.08, 0.04);
+    }
+
+    function playChime() {
+        if (!soundEnabled) return;
+        const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+        notes.forEach((freq, index) => {
+            setTimeout(() => {
+                playTone(freq, 'triangle', 0.3, 0.06);
+            }, index * 100);
+        });
+    }
+
+    function playVictoryChime() {
+        if (!soundEnabled) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, index) => {
+            setTimeout(() => {
+                playTone(freq, 'sine', 0.4, 0.06);
+            }, index * 80);
+        });
+    }
+
     themeToggle.addEventListener('click', () => {
+        playClick();
         if (body.classList.contains('light-theme')) {
-            body.classList.replace('light-theme', 'dark-theme');
+            body.className = body.className.replace('light-theme', 'dark-theme');
             localStorage.setItem('thunaee-theme', 'dark-theme');
         } else {
-            body.classList.replace('dark-theme', 'light-theme');
+            body.className = body.className.replace('dark-theme', 'light-theme');
             localStorage.setItem('thunaee-theme', 'light-theme');
+        }
+    });
+
+    soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+            body.classList.replace('sound-off', 'sound-on');
+            localStorage.setItem('thunaee-sound', 'true');
+            playTone(523.25, 'sine', 0.1, 0.05); // confirmation blip
+        } else {
+            body.classList.replace('sound-on', 'sound-off');
+            localStorage.setItem('thunaee-sound', 'false');
         }
     });
 
@@ -30,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
+            playClick();
             const targetTab = btn.getAttribute('data-tab');
 
             // Remove active classes
@@ -48,6 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateAgeComparison();
             } else if (targetTab === 'tab-zodiac') {
                 updateZodiacComparison();
+            } else if (targetTab === 'tab-quiz') {
+                updateQuizUI();
             }
         });
     });
@@ -173,6 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const hHeight1Input = document.getElementById('h-height1');
     const hName2Input = document.getElementById('h-name2');
     const hHeight2Input = document.getElementById('h-height2');
+    const hCompareType = document.getElementById('h-compare-type');
+    const person2InputsWrapper = document.getElementById('person2-inputs-wrapper');
+
+    // Colors
+    const hHairColor1 = document.getElementById('h-hair-color1');
+    const hShirtColor1 = document.getElementById('h-shirt-color1');
+    const hHairColor2 = document.getElementById('h-hair-color2');
+    const hShirtColor2 = document.getElementById('h-shirt-color2');
 
     const avName1 = document.getElementById('av-name-1');
     const avName2 = document.getElementById('av-name-2');
@@ -187,19 +264,70 @@ document.addEventListener('DOMContentLoaded', () => {
     const diffValue = document.getElementById('diff-value');
     const heightFunText = document.getElementById('height-fun-text');
 
+    const FUNNY_OBJECTS = {
+        duck: { name: 'بطة مطاطية', height: 15, emoji: '🦆' },
+        coffee: { name: 'كوب قهوة', height: 12, emoji: '☕' },
+        soda: { name: 'علبة صودا', height: 12, emoji: '🥫' },
+        penguin: { name: 'بطريق لطيف', height: 60, emoji: '🐧' },
+        dino: { name: 'ديناصور تي ريكس', height: 400, emoji: '🦖' },
+        burj: { name: 'برج خليفة', height: 82800, emoji: '🗼' }
+    };
+
     function updateHeightComparison() {
         const name1 = hName1Input.value.trim() || 'الشخص الأول';
-        const name2 = hName2Input.value.trim() || 'الشخص الثاني';
         const height1 = parseFloat(hHeight1Input.value) || 170;
-        const height2 = parseFloat(hHeight2Input.value) || 170;
+        
+        const compareType = hCompareType.value;
+        let name2 = '';
+        let height2 = 0;
 
-        // Get gender values
-        const gender1 = document.querySelector('input[name="h-gender1"]:checked').value;
-        const gender2 = document.querySelector('input[name="h-gender2"]:checked').value;
+        // Apply Custom Colors to Wrapper 1
+        avWrap1.style.setProperty('--hair-color', hHairColor1.value);
+        avWrap1.style.setProperty('--shirt-color', hShirtColor1.value);
 
-        // Render SVGs
-        avGraphic1.innerHTML = AVATAR_SVGS[gender1];
-        avGraphic2.innerHTML = AVATAR_SVGS[gender2];
+        if (compareType === 'person2') {
+            person2InputsWrapper.classList.remove('hidden');
+            name2 = hName2Input.value.trim() || 'الشخص الثاني';
+            height2 = parseFloat(hHeight2Input.value) || 170;
+
+            // Get gender values
+            const gender1 = document.querySelector('input[name="h-gender1"]:checked').value;
+            const gender2 = document.querySelector('input[name="h-gender2"]:checked').value;
+
+            // Render SVGs
+            avGraphic1.innerHTML = AVATAR_SVGS[gender1];
+            avGraphic2.innerHTML = AVATAR_SVGS[gender2];
+
+            // Apply Custom Colors to Wrapper 2
+            avWrap2.style.setProperty('--hair-color', hHairColor2.value);
+            avWrap2.style.setProperty('--shirt-color', hShirtColor2.value);
+            
+            // Show wrapper
+            avWrap2.classList.remove('hidden');
+        } else {
+            person2InputsWrapper.classList.add('hidden');
+            const obj = FUNNY_OBJECTS[compareType];
+            name2 = obj.name;
+            height2 = obj.height;
+
+            const gender1 = document.querySelector('input[name="h-gender1"]:checked').value;
+            avGraphic1.innerHTML = AVATAR_SVGS[gender1];
+
+            // Render funny object
+            if (height2 > 100) {
+                // Giant object
+                avGraphic2.innerHTML = `<span style="font-size: 5.5rem; display: block; text-align: center; line-height: 1.0; animation: scaleIn 0.3s ease-out;">${obj.emoji}</span>`;
+            } else {
+                // Stacked emojis
+                const displayCount = Math.min(Math.ceil(height1 / height2), 8);
+                let stackHTML = `<div class="emoji-stack-container">`;
+                for (let i = 0; i < displayCount; i++) {
+                    stackHTML += `<span class="stacked-emoji-item">${obj.emoji}</span>`;
+                }
+                stackHTML += `</div>`;
+                avGraphic2.innerHTML = stackHTML;
+            }
+        }
 
         // Update name labels
         avName1.textContent = name1;
@@ -207,8 +335,19 @@ document.addEventListener('DOMContentLoaded', () => {
         avHeightLbl1.textContent = `${height1} سم`;
         avHeightLbl2.textContent = `${height2} سم`;
 
-        // Calculate heights percentages relative to 220cm maximum
-        const maxRulerHeight = 220;
+        // Calculate dynamic maximum height based on inputs
+        const maxRulerHeight = Math.max(height1, height2, 220);
+        
+        // Update Y-ruler marks
+        const marks = document.querySelectorAll('.ruler-mark');
+        if (marks.length === 4) {
+            marks[0].textContent = `${Math.round(maxRulerHeight * 0.8)} سم`;
+            marks[1].textContent = `${Math.round(maxRulerHeight * 0.6)} سم`;
+            marks[2].textContent = `${Math.round(maxRulerHeight * 0.4)} سم`;
+            marks[3].textContent = `${Math.round(maxRulerHeight * 0.2)} سم`;
+        }
+
+        // Calculate heights percentages relative to maxRulerHeight
         const pct1 = Math.min((height1 / maxRulerHeight) * 100, 100);
         const pct2 = Math.min((height2 / maxRulerHeight) * 100, 100);
 
@@ -238,25 +377,32 @@ document.addEventListener('DOMContentLoaded', () => {
         const tallerName = height1 > height2 ? name1 : name2;
         const shorterName = height1 > height2 ? name2 : name1;
 
-        if (diff === 0) {
-            funText = `أنتما متطابقان تماماً في الطول! كتوأمين متناغمين يسيران في نفس المسار الفلكي. 💫`;
-        } else if (diff <= 5) {
-            funText = `فرق بسيط جداً (${diff} سم)! أنتما مثل حبتي كرز متلاصقتين 🍒، لا تشعران بأي فروقات حقيقية في الوقوف معاً!`;
-        } else if (diff <= 12) {
-            funText = `فرق مثالي ومتناسق (${diff} سم) للمشي معاً في نزهة لطيفة متشابكي الأيدي! 🤝 تناسب رائع جداً.`;
-        } else if (diff <= 20) {
-            funText = `فرق لطيف ورماديات رائعة (${diff} سم)! رأس <b>${shorterName}</b> يصل تماماً لمستوى كتف <b>${tallerName}</b>، مما يجعله المكان الأمثل للاتكاء والراحة. 🤗`;
-        } else if (diff <= 30) {
-            funText = `فرق طول رائع ولطيف (${diff} سم)! يحتاج <b>${shorterName}</b> للوقوف قليلاً على أطراف أصابعه 🧁 ليسرق كعكة أو ينظر في عيني <b>${tallerName}</b>.`;
+        if (compareType === 'person2') {
+            if (diff === 0) {
+                funText = `أنتما متطابقان تماماً في الطول! كتوأمين متناغمين يسيران في نفس المسار الفلكي. 💫`;
+            } else if (diff <= 5) {
+                funText = `فرق بسيط جداً (${diff} سم)! أنتما مثل حبتي كرز متلاصقتين 🍒، لا تشعران بأي فروقات حقيقية في الوقوف معاً!`;
+            } else if (diff <= 12) {
+                funText = `فرق مثالي ومتناسق (${diff} سم) للمشي معاً في نزهة لطيفة متشابكي الأيدي! 🤝 تناسب رائع جداً.`;
+            } else if (diff <= 20) {
+                funText = `فرق لطيف ورماديات رائعة (${diff} سم)! رأس <b>${shorterName}</b> يصل تماماً لمستوى كتف <b>${tallerName}</b>، مما يجعله المكان الأمثل للاتكاء والراحة. 🤗`;
+            } else if (diff <= 30) {
+                funText = `فرق طول رائع ولطيف (${diff} سم)! يحتاج <b>${shorterName}</b> للوقوف قليلاً على أطراف أصابعه 🧁 ليسرق كعكة أو ينظر في عيني <b>${tallerName}</b>.`;
+            } else {
+                funText = `فرق طول سينمائي مدهش (${diff} سم)! يمكن لـ <b>${tallerName}</b> استخدام رأس <b>${shorterName}</b> كمسند ذراع مريح جداً عند التعب! 🧗‍♂️`;
+            }
         } else {
-            funText = `فرق طول سينمائي مدهش (${diff} سم)! يمكن لـ <b>${tallerName}</b> استخدام رأس <b>${shorterName}</b> كمسند ذراع مريح جداً عند التعب! 🧗‍♂️`;
+            const obj = FUNNY_OBJECTS[compareType];
+            const count = (height1 / obj.height).toFixed(1);
+            funText = `هل تعلم؟ طولك (<b>${height1} سم</b>) يعادل تقريباً <b>${count}</b> من الـ <b>${obj.name} (${obj.emoji})</b> مكدسة فوق بعضها! 🎈`;
         }
+        
         heightFunText.innerHTML = funText;
     }
 
     // Attach listeners to Height form inputs
-    [hName1Input, hHeight1Input, hName2Input, hHeight2Input].forEach(elem => {
-        elem.addEventListener('input', updateHeightComparison);
+    [hName1Input, hHeight1Input, hName2Input, hHeight2Input, hCompareType, hHairColor1, hShirtColor1, hHairColor2, hShirtColor2].forEach(elem => {
+        if (elem) elem.addEventListener('input', updateHeightComparison);
     });
 
     document.querySelectorAll('input[name="h-gender1"], input[name="h-gender2"]').forEach(radio => {
@@ -453,6 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btnCalcChemistry.addEventListener('click', () => {
+        playClick();
         const name1 = cName1Input.value.trim().toLowerCase();
         const name2 = cName2Input.value.trim().toLowerCase();
 
@@ -514,11 +661,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Transition: Loading -> Result
             chemLoading.classList.add('hidden');
             chemResult.classList.remove('hidden');
+            playChime();
 
         }, 2000);
     });
 
     btnRetryChem.addEventListener('click', () => {
+        playClick();
         // Reset inputs and state
         cName1Input.value = '';
         cName2Input.value = '';
@@ -660,9 +809,418 @@ document.addEventListener('DOMContentLoaded', () => {
         zMatchText.textContent = desc;
     }
 
-    [zName1Input, zBirth1Input, zName2Input, zBirth2Input].forEach(input => {
-        input.addEventListener('input', updateZodiacComparison);
-    });
+    // Run first zodiac check
+    updateZodiacComparison();
+
+    /* ==========================================
+       CARD EXPORT SYSTEM (CANVAS)
+       ========================================== */
+    function exportCard(title, subtitle, mainResult, secondaryResult, descText) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+
+        // Determine if dark theme is active
+        const isDark = document.body.classList.contains('dark-theme');
+
+        // Gradient Background
+        const grad = ctx.createLinearGradient(0, 0, 800, 800);
+        if (isDark) {
+            grad.addColorStop(0, '#100a1c');
+            grad.addColorStop(0.5, '#150d26');
+            grad.addColorStop(1, '#08060d');
+        } else {
+            grad.addColorStop(0, '#ffeef4');
+            grad.addColorStop(0.5, '#f4e8ff');
+            grad.addColorStop(1, '#eaf0ff');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 800, 800);
+
+        // Glassmorphic Inner Card Border
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(40, 40, 720, 720);
+
+        // Draw Card Background
+        ctx.fillStyle = isDark ? 'rgba(28, 20, 48, 0.6)' : 'rgba(255, 255, 255, 0.45)';
+        ctx.beginPath();
+        ctx.roundRect(40, 40, 720, 720, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        // Brand Logo
+        ctx.fillStyle = '#ff5e97';
+        ctx.font = 'bold 36px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillText('ثُنَائِيّ 💖', 400, 100);
+
+        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
+        ctx.font = '500 18px Tajawal, sans-serif';
+        ctx.fillText('عالم التفاعلات اللطيفة والمسلية بين القلوب', 400, 130);
+
+        // Separator
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(138, 94, 245, 0.15)';
+        ctx.beginPath();
+        ctx.moveTo(100, 160);
+        ctx.lineTo(700, 160);
+        ctx.stroke();
+
+        // Card Title
+        ctx.fillStyle = isDark ? '#ff76a9' : '#ff5e97';
+        ctx.font = 'bold 38px Cairo, sans-serif';
+        ctx.fillText(title, 400, 220);
+
+        // Subtitle (Names etc)
+        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
+        ctx.font = '600 24px Tajawal, sans-serif';
+        ctx.fillText(subtitle, 400, 270);
+
+        // Main Result Circle/Box
+        const centerX = 400;
+        const centerY = 430;
+        const radius = 90;
+
+        // Circle outline
+        ctx.strokeStyle = '#8a5ef5';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Circle Fill
+        ctx.fillStyle = isDark ? 'rgba(157, 118, 255, 0.15)' : 'rgba(138, 94, 245, 0.1)';
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main Result Text inside Circle
+        ctx.fillStyle = '#ff5e97';
+        ctx.font = 'bold 46px Cairo, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mainResult, centerX, centerY - 10);
+
+        // Secondary Result label inside Circle
+        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
+        ctx.font = '700 18px Tajawal, sans-serif';
+        ctx.fillText(secondaryResult, centerX, centerY + 25);
+        ctx.textBaseline = 'alphabetic'; // reset
+
+        // Description Box
+        ctx.fillStyle = isDark ? 'rgba(255, 118, 169, 0.08)' : 'rgba(255, 94, 151, 0.05)';
+        ctx.strokeStyle = '#ff5e97';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(80, 560, 640, 140, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Description Text (wrap lines)
+        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
+        ctx.font = '600 20px Tajawal, sans-serif';
+        wrapText(ctx, descText, 400, 605, 580, 30);
+
+        // Download trigger
+        const link = document.createElement('a');
+        link.download = `${title.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    // Canvas Text wrapping helper
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const cleanText = text.replace(/<\/?[^>]+(>|$)/g, "");
+        const words = cleanText.split(' ');
+        let line = '';
+        let currentY = y;
+
+        for (let n = 0; n < words.length; n++) {
+            let testLine = line + words[n] + ' ';
+            let metrics = ctx.measureText(testLine);
+            let testWidth = metrics.width;
+            if (testWidth > maxWidth && n > 0) {
+                ctx.fillText(line, x, currentY);
+                line = words[n] + ' ';
+                currentY += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        ctx.fillText(line, x, currentY);
+    }
+
+    // Export button listeners
+    const btnExportHeight = document.getElementById('btn-export-height');
+    if (btnExportHeight) {
+        btnExportHeight.addEventListener('click', () => {
+            playClick();
+            const name1 = hName1Input.value.trim() || 'الشخص الأول';
+            const compareType = hCompareType.value;
+            let name2 = '';
+            let subtitle = '';
+            
+            if (compareType === 'person2') {
+                name2 = hName2Input.value.trim() || 'الشخص الثاني';
+                subtitle = `مقارنة الطول بين ${name1} و ${name2}`;
+            } else {
+                name2 = FUNNY_OBJECTS[compareType].name;
+                subtitle = `مقارنة طول ${name1} مع ${name2}`;
+            }
+
+            const mainResult = diffValue.textContent;
+            const secondaryResult = 'فرق الطول';
+            const desc = heightFunText.textContent;
+            exportCard('بطاقة فرق الطول 📐', subtitle, mainResult, secondaryResult, desc);
+        });
+    }
+
+    const btnExportChem = document.getElementById('btn-export-chem');
+    if (btnExportChem) {
+        btnExportChem.addEventListener('click', () => {
+            playClick();
+            const name1 = cName1Input.value.trim() || 'الطرف الأول';
+            const name2 = cName2Input.value.trim() || 'الطرف الثاني';
+            const mainResult = chemPercentage.textContent;
+            const secondaryResult = chemStatus.textContent;
+            const desc = chemDesc.textContent;
+            exportCard('بطاقة كيمياء الأسماء 🧪', `مدى التوافق الكيميائي بين ${name1} و ${name2}`, mainResult, secondaryResult, desc);
+        });
+    }
+
+
+    /* ==========================================
+       TRIVIA QUIZ GAME LOGIC
+       ========================================== */
+    const QUIZ_QUESTIONS = [
+        {
+            id: 1,
+            question: "ما هي الأكلة المفضلة لدي؟",
+            options: ["🍕 بيتزا وبورجر", "🍔 كبسة وشاورما", "🍣 سوشي ومأكولات بحرية", "🍝 باستا ونودلز"]
+        },
+        {
+            id: 2,
+            question: "ما هو النشاط المفضل لقضاء نهاية الأسبوع؟",
+            options: ["🎬 مشاهدة أفلام ومسلسلات بالمنزل", "🏞️ خروج وتنزّه في الطبيعة والحدائق", "🎮 لعب ألعاب الفيديو", "☕ الجلوس في مقهى هادئ مع كتاب"]
+        },
+        {
+            id: 3,
+            question: "ما هي صفتي الأبرز برأيك؟",
+            options: ["🧠 الذكاء والهدوء", "🎭 المرح وحب الضحك", "💖 العاطفة وطيبة القلب", "⚡ النشاط والحماس المستمر"]
+        },
+        {
+            id: 4,
+            question: "ما هو الشيء الذي يسعدني أكثر من غيره؟",
+            options: ["🎁 الهدايا والمفاجآت اللطيفة", "🗣️ الحديث العميق ومشاركة الأسرار", "✈️ السفر واستكشاف أماكن جديدة", "💤 النوم الطويل والاسترخاء الكافي"]
+        },
+        {
+            id: 5,
+            question: "ما هو فصلي المفضل في السنة؟",
+            options: ["❄️ الشتاء والمطر", "🌸 الربيع والزهور", "🍂 الخريف والرياح الهادئة", "☀️ الصيف والبحر"]
+        }
+    ];
+
+    let quizState = 'setup'; // setup, answering, transition, guessing, result
+    let player1Name = 'المُجيب';
+    let player2Name = 'المُخمّن';
+    let currentQuestionIndex = 0;
+    let player1Answers = [];
+    let player2Guesses = [];
+    let correctCount = 0;
+
+    const quizSetupCard = document.getElementById('quiz-setup-card');
+    const quizGameCard = document.getElementById('quiz-game-card');
+    const qName1Input = document.getElementById('q-name1');
+    const qName2Input = document.getElementById('q-name2');
+    
+    const btnStartQuiz = document.getElementById('btn-start-quiz');
+    const btnContinueGuess = document.getElementById('btn-continue-guess');
+    const btnRestartQuiz = document.getElementById('btn-restart-quiz');
+    const btnExportQuiz = document.getElementById('btn-export-quiz');
+
+    const stateIdle = document.getElementById('quiz-state-idle');
+    const stateQuestions = document.getElementById('quiz-state-questions');
+    const stateTransition = document.getElementById('quiz-state-transition');
+    const stateResult = document.getElementById('quiz-state-result');
+
+    const quizProgressFill = document.getElementById('quiz-progress-fill');
+    const questionNumberBadge = document.getElementById('question-number-badge');
+    const questionText = document.getElementById('question-text');
+    const questionInstructions = document.getElementById('question-instructions');
+    const quizOptionsList = document.getElementById('quiz-options-list');
+
+    const quizScoreValue = document.getElementById('quiz-score-value');
+    const quizResultStatus = document.getElementById('quiz-result-status');
+    const quizResultDesc = document.getElementById('quiz-result-desc');
+    const quizTransitionTitle = document.getElementById('quiz-transition-title');
+
+    function updateQuizUI() {
+        // Hide all states
+        [stateIdle, stateQuestions, stateTransition, stateResult].forEach(el => el.classList.add('hidden'));
+
+        if (quizState === 'setup') {
+            quizSetupCard.classList.remove('hidden');
+            stateIdle.classList.remove('hidden');
+            quizProgressFill.style.width = '0%';
+        } else if (quizState === 'answering') {
+            quizSetupCard.classList.add('hidden');
+            stateQuestions.classList.remove('hidden');
+            
+            const pct = ((currentQuestionIndex) / (QUIZ_QUESTIONS.length * 2)) * 100;
+            quizProgressFill.style.width = `${pct}%`;
+
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            questionNumberBadge.textContent = `سؤال ${currentQuestionIndex + 1} من ${QUIZ_QUESTIONS.length}`;
+            questionText.textContent = q.question;
+            questionInstructions.textContent = `أجب سراً بصدق يا ${player1Name}`;
+
+            renderOptions(q.options, handleP1Answer);
+        } else if (quizState === 'transition') {
+            quizSetupCard.classList.add('hidden');
+            stateTransition.classList.remove('hidden');
+            quizTransitionTitle.textContent = `دور ${player2Name} الآن!`;
+            
+            const pct = 50;
+            quizProgressFill.style.width = `${pct}%`;
+        } else if (quizState === 'guessing') {
+            quizSetupCard.classList.add('hidden');
+            stateQuestions.classList.remove('hidden');
+
+            const pct = 50 + ((currentQuestionIndex) / (QUIZ_QUESTIONS.length * 2)) * 100;
+            quizProgressFill.style.width = `${pct}%`;
+
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            questionNumberBadge.textContent = `تخمين ${currentQuestionIndex + 1} من ${QUIZ_QUESTIONS.length}`;
+            questionText.textContent = q.question;
+            questionInstructions.textContent = `خمّن ماذا اختار ${player1Name} يا ${player2Name}؟`;
+
+            renderOptions(q.options, handleP2Guess);
+        } else if (quizState === 'result') {
+            quizSetupCard.classList.add('hidden');
+            stateResult.classList.remove('hidden');
+            quizProgressFill.style.width = '100%';
+
+            calculateScore();
+            playVictoryChime();
+        }
+    }
+
+    function renderOptions(options, clickHandler) {
+        quizOptionsList.innerHTML = '';
+        options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option-btn';
+            btn.innerHTML = opt;
+            btn.addEventListener('click', () => {
+                playClick();
+                clickHandler(idx);
+            });
+            quizOptionsList.appendChild(btn);
+        });
+    }
+
+    function handleP1Answer(selectedIdx) {
+        player1Answers.push(selectedIdx);
+        if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+            currentQuestionIndex++;
+            updateQuizUI();
+        } else {
+            // Finished P1 answering
+            quizState = 'transition';
+            currentQuestionIndex = 0;
+            updateQuizUI();
+        }
+    }
+
+    function handleP2Guess(selectedIdx) {
+        player2Guesses.push(selectedIdx);
+        if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+            currentQuestionIndex++;
+            updateQuizUI();
+        } else {
+            // Finished guessing
+            quizState = 'result';
+            updateQuizUI();
+        }
+    }
+
+    function calculateScore() {
+        correctCount = 0;
+        for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+            if (player1Answers[i] === player2Guesses[i]) {
+                correctCount++;
+            }
+        }
+
+        const scorePct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+        quizScoreValue.textContent = `${correctCount}/${QUIZ_QUESTIONS.length}`;
+
+        let status = '';
+        let desc = '';
+
+        if (correctCount === 5) {
+            status = 'توافق كلي وانسجام روحي خارق! 🏆💖';
+            desc = `أنتما متطابقان تماماً في التفكير! ${player2Name} يعرف كل شاردة وواردة عن تفضيلات وطباع ${player1Name}. علاقة استثنائية!`;
+        } else if (correctCount >= 3) {
+            status = 'معرفة ممتازة وتوافق عالٍ! ✨👍';
+            desc = `أنتما تفهمان بعضكما بشكل رائع جداً. يعرف ${player2Name} تفضيلات ${player1Name} في معظم الأمور الحياتية.`;
+        } else if (correctCount >= 1) {
+            status = 'بداية تفاهم وتوافق متزن! 🌱🌸';
+            desc = `هناك بعض الأمور المشتركة، ولكن لا يزال أمامكما الكثير من التفاصيل اللطيفة والمفاجآت لتكتشفاها عن بعضكما!`;
+        } else {
+            status = 'تحتاجان للجلوس والتحدث أكثر! ☕💬';
+            desc = `لم تتطابق الإجابات هذه المرة. يبدو أنكما تحتاجان لقضاء وقت أطول معاً لمشاركة تفاصيل يومياتكما وتفضيلاتكما الشخصية!`;
+        }
+
+        quizResultStatus.textContent = status;
+        quizResultDesc.textContent = desc;
+    }
+
+    if (btnStartQuiz) {
+        btnStartQuiz.addEventListener('click', () => {
+            playClick();
+            player1Name = qName1Input.value.trim() || 'الطرف الأول';
+            player2Name = qName2Input.value.trim() || 'الطرف الثاني';
+            
+            quizState = 'answering';
+            currentQuestionIndex = 0;
+            player1Answers = [];
+            player2Guesses = [];
+            
+            updateQuizUI();
+        });
+    }
+
+    if (btnContinueGuess) {
+        btnContinueGuess.addEventListener('click', () => {
+            playClick();
+            quizState = 'guessing';
+            currentQuestionIndex = 0;
+            updateQuizUI();
+        });
+    }
+
+    if (btnRestartQuiz) {
+        btnRestartQuiz.addEventListener('click', () => {
+            playClick();
+            quizState = 'setup';
+            updateQuizUI();
+        });
+    }
+
+    if (btnExportQuiz) {
+        btnExportQuiz.addEventListener('click', () => {
+            playClick();
+            const mainResult = `${correctCount}/${QUIZ_QUESTIONS.length}`;
+            const secondaryResult = quizResultStatus.textContent;
+            const desc = quizResultDesc.textContent;
+            exportCard('بطاقة اختبار مدى التوافق 🎮', `تحدي المعرفة بين ${player1Name} و ${player2Name}`, mainResult, secondaryResult, desc);
+        });
+    }
+
+    // Initialize Quiz layout
+    updateQuizUI();
 
     // Run first zodiac check
     updateZodiacComparison();
