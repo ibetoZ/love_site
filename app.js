@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('thunaee-theme') || 'light-theme';
     body.className = savedTheme;
 
-    // Sound state initialization
     let soundEnabled = localStorage.getItem('thunaee-sound') !== 'false';
     body.classList.add(soundEnabled ? 'sound-on' : 'sound-off');
 
@@ -54,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
             sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        // Resume if suspended (browser autoplay policy)
         if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
         return sharedAudioCtx;
     }
@@ -122,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (soundEnabled) {
             body.classList.replace('sound-off', 'sound-on');
             localStorage.setItem('thunaee-sound', 'true');
-            playTone(523.25, 'sine', 0.1, 0.05); // confirmation blip
+            playTone(523.25, 'sine', 0.1, 0.05);
         } else {
             body.classList.replace('sound-on', 'sound-off');
             localStorage.setItem('thunaee-sound', 'false');
@@ -209,22 +207,18 @@ document.addEventListener('DOMContentLoaded', () => {
             playClick();
             const targetTab = btn.getAttribute('data-tab');
 
-            // Remove active classes
             tabButtons.forEach(b => b.classList.remove('active'));
             tabPanels.forEach(p => p.classList.remove('active'));
 
-            // Add active classes
             btn.classList.add('active');
             const targetPanel = document.getElementById(targetTab);
             targetPanel.classList.add('active');
 
-            // 2. CPU Optimization: Clear ticking interval when moving away from Age Tab
             if (targetTab !== 'tab-age' && ageIntervalId) {
                 clearInterval(ageIntervalId);
                 ageIntervalId = null;
             }
 
-            // Trigger updates if specific tab is opened
             if (targetTab === 'tab-height') {
                 updateHeightComparison();
             } else if (targetTab === 'tab-age') {
@@ -254,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Load shared params on startup
     function loadURLParams() {
         const p = new URLSearchParams(window.location.search);
         if (p.has('h1')) document.getElementById('h-name1').value = p.get('h1');
@@ -276,110 +269,73 @@ document.addEventListener('DOMContentLoaded', () => {
     const AVATAR_SVGS = {
         boy: `
             <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
-                <!-- Hair Back -->
                 <path class="av-hair" d="M30 40c0-15 10-25 20-25s20 10 20 25c0 5-2 10-5 12V35H35v17c-3-2-5-7-5-12Z" />
-                <!-- Neck -->
                 <rect x="46" y="55" width="8" height="12" rx="3" class="av-skin" />
-                <!-- Head -->
                 <circle cx="50" cy="42" r="20" class="av-skin" />
-                <!-- Hair Front -->
                 <path class="av-hair" d="M30 38c0-10 8-18 20-18s20 8 20 18c0 2-4-2-8-3-5-1-10 2-12 0-3-2-12 1-20 3Z" />
-                <!-- Eyes -->
                 <circle cx="43" cy="40" r="2.5" class="av-eyes" />
                 <circle cx="57" cy="40" r="2.5" class="av-eyes" />
-                <!-- Blush -->
                 <circle cx="39" cy="45" r="3" class="av-blush" />
                 <circle cx="61" cy="45" r="3" class="av-blush" />
-                <!-- Smile -->
                 <path d="M47 47c1.5 2 4.5 2 6 0" stroke="#201a15" stroke-width="1.5" stroke-linecap="round" fill="none" />
-                <!-- Shirt -->
                 <path class="av-shirt" d="M30 65h40v40H30z" rx="8" />
-                <!-- T-shirt sleeves -->
                 <path class="av-shirt" d="M22 65h10v15H22zm46 0h10v15H68z" />
-                <!-- Hands -->
                 <circle cx="27" cy="84" r="4.5" class="av-skin" />
                 <circle cx="73" cy="84" r="4.5" class="av-skin" />
-                <!-- Pants -->
                 <path class="av-pants" d="M33 102h34v42H33z" rx="4" />
-                <rect x="47" y="105" width="6" height="38" fill="var(--bg-gradient)" />
-                <!-- Shoes -->
+                <rect x="47" y="105" width="6" height="38" fill="rgba(0,0,0,0.1)" />
                 <rect x="30" y="142" width="14" height="8" rx="3" class="av-shoes" />
                 <rect x="56" y="142" width="14" height="8" rx="3" class="av-shoes" />
             </svg>
         `,
         girl: `
             <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
-                <!-- Hair Back / Pigtails -->
                 <circle cx="26" cy="35" r="9" class="av-hair" />
                 <circle cx="74" cy="35" r="9" class="av-hair" />
-                <!-- Neck -->
                 <rect x="46" y="55" width="8" height="12" rx="3" class="av-skin" />
-                <!-- Head -->
                 <circle cx="50" cy="42" r="20" class="av-skin" />
-                <!-- Hair Front -->
                 <path class="av-hair" d="M29 35c2-10 10-15 21-15s19 5 21 15c0 5-5-2-10-2s-8 5-11 3c-4-2-7 1-11-1-5 0-10 5-10 0Z" />
-                <!-- Eyes -->
                 <circle cx="43" cy="41" r="2.5" class="av-eyes" />
                 <circle cx="57" cy="41" r="2.5" class="av-eyes" />
-                <!-- Blush -->
                 <circle cx="38" cy="46" r="3" class="av-blush" />
                 <circle cx="62" cy="46" r="3" class="av-blush" />
-                <!-- Smile -->
                 <path d="M47 48c1.5 2 4.5 2 6 0" stroke="#201a15" stroke-width="1.5" stroke-linecap="round" fill="none" />
-                <!-- Dress -->
                 <path class="av-shirt" d="M32 65h36l8 38H24z" rx="6" />
-                <!-- Sleeves -->
                 <circle cx="31" cy="70" r="5" class="av-shirt" />
                 <circle cx="69" cy="70" r="5" class="av-shirt" />
-                <!-- Hands -->
                 <circle cx="22" cy="85" r="4" class="av-skin" />
                 <circle cx="78" cy="85" r="4" class="av-skin" />
-                <!-- Legs -->
                 <rect x="38" y="103" width="6" height="38" class="av-skin" />
                 <rect x="56" y="103" width="6" height="38" class="av-skin" />
-                <!-- Shoes -->
                 <rect x="34" y="141" width="12" height="8" rx="4" class="av-shoes" />
                 <rect x="54" y="141" width="12" height="8" rx="4" class="av-shoes" />
             </svg>
         `,
         cat: `
             <svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
-                <!-- Tail -->
                 <path d="M65 110c10-2 15-15 15-25s-5-15-10-10c-3 3-2 15-5 25" stroke="#e08da0" stroke-width="8" stroke-linecap="round" fill="none" />
-                <!-- Ears -->
                 <polygon points="30 45 42 22 52 45" fill="#f0a5b5" />
                 <polygon points="34 43 42 27 49 43" fill="#ffd0da" />
                 <polygon points="70 45 58 22 48 45" fill="#f0a5b5" />
                 <polygon points="66 43 58 27 51 43" fill="#ffd0da" />
-                <!-- Body -->
-                <rect x="32" y="80" width="36" height="60" rx="18" fill="#f0a5b5" />
-                <!-- Belly -->
+                <rect x="32" y="80" width="36" height="60" rx="18" fill="#f0a5b5" class="av-shirt" />
                 <rect x="38" y="95" width="24" height="38" rx="12" fill="#ffeaf0" />
-                <!-- Neck -->
                 <rect x="46" y="70" width="8" height="15" rx="3" fill="#f0a5b5" />
-                <!-- Head -->
-                <ellipse cx="50" cy="58" rx="22" ry="18" fill="#f0a5b5" />
-                <!-- Inner Cheeks (Blush) -->
+                <ellipse cx="50" cy="58" rx="22" ry="18" fill="#f0a5b5" class="av-hair" />
                 <circle cx="38" cy="62" r="3.5" class="av-blush" />
                 <circle cx="62" cy="62" r="3.5" class="av-blush" />
-                <!-- Eyes -->
                 <circle cx="42" cy="56" r="2.5" class="av-eyes" />
                 <circle cx="58" cy="56" r="2.5" class="av-eyes" />
-                <!-- Nose -->
                 <polygon points="50 60 48 58 52 58" fill="#783c4b" />
-                <!-- Mouth -->
                 <path d="M47 62c1 1 2 1 3 0c1 1 2 1 3 0" stroke="#783c4b" stroke-width="1.5" stroke-linecap="round" fill="none" />
-                <!-- Whiskers -->
                 <line x1="24" y1="60" x2="16" y2="58" stroke="#783c4b" stroke-width="1.5" />
                 <line x1="24" y1="64" x2="15" y2="65" stroke="#783c4b" stroke-width="1.5" />
                 <line x1="76" y1="60" x2="84" y2="58" stroke="#783c4b" stroke-width="1.5" />
                 <line x1="76" y1="64" x2="85" y2="65" stroke="#783c4b" stroke-width="1.5" />
-                <!-- Paws (Hands) -->
                 <circle cx="28" cy="98" r="6" fill="#ffeaf0" />
                 <circle cx="72" cy="98" r="6" fill="#ffeaf0" />
-                <!-- Feet (Legs) -->
-                <rect x="33" y="138" width="12" height="10" rx="5" fill="#e08da0" />
-                <rect x="55" y="138" width="12" height="10" rx="5" fill="#e08da0" />
+                <rect x="33" y="138" width="12" height="10" rx="5" fill="#e08da0" class="av-shoes" />
+                <rect x="55" y="138" width="12" height="10" rx="5" fill="#e08da0" class="av-shoes" />
             </svg>
         `
     };
@@ -394,7 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const hCompareType = document.getElementById('h-compare-type');
     const person2InputsWrapper = document.getElementById('person2-inputs-wrapper');
 
-    // Colors
     const hHairColor1 = document.getElementById('h-hair-color1');
     const hShirtColor1 = document.getElementById('h-shirt-color1');
     const hHairColor2 = document.getElementById('h-hair-color2');
@@ -430,7 +385,6 @@ document.addEventListener('DOMContentLoaded', () => {
         let name2 = '';
         let height2 = 0;
 
-        // Apply Custom Colors to Wrapper 1
         avWrap1.style.setProperty('--hair-color', hHairColor1.value);
         avWrap1.style.setProperty('--shirt-color', hShirtColor1.value);
 
@@ -439,19 +393,15 @@ document.addEventListener('DOMContentLoaded', () => {
             name2 = hName2Input.value.trim() || 'الشخص الثاني';
             height2 = parseFloat(hHeight2Input.value) || 170;
 
-            // Get gender values
             const gender1 = document.querySelector('input[name="h-gender1"]:checked').value;
             const gender2 = document.querySelector('input[name="h-gender2"]:checked').value;
 
-            // Render SVGs
             avGraphic1.innerHTML = AVATAR_SVGS[gender1];
             avGraphic2.innerHTML = AVATAR_SVGS[gender2];
 
-            // Apply Custom Colors to Wrapper 2
             avWrap2.style.setProperty('--hair-color', hHairColor2.value);
             avWrap2.style.setProperty('--shirt-color', hShirtColor2.value);
             
-            // Show wrapper
             avWrap2.classList.remove('hidden');
         } else {
             person2InputsWrapper.classList.add('hidden');
@@ -462,12 +412,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const gender1 = document.querySelector('input[name="h-gender1"]:checked').value;
             avGraphic1.innerHTML = AVATAR_SVGS[gender1];
 
-            // Render funny object
             if (height2 > 100) {
-                // Giant object
                 avGraphic2.innerHTML = `<span style="font-size: 5.5rem; display: block; text-align: center; line-height: 1.0; animation: scaleIn 0.3s ease-out;">${obj.emoji}</span>`;
             } else {
-                // Stacked emojis
                 const displayCount = Math.min(Math.ceil(height1 / height2), 8);
                 let stackHTML = `<div class="emoji-stack-container">`;
                 for (let i = 0; i < displayCount; i++) {
@@ -478,16 +425,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Update name labels
         avName1.textContent = name1;
         avName2.textContent = name2;
         avHeightLbl1.textContent = `${height1} سم`;
         avHeightLbl2.textContent = `${height2} سم`;
 
-        // Calculate dynamic maximum height based on inputs
         const maxRulerHeight = Math.max(height1, height2, 220);
         
-        // Update Y-ruler marks
         const marks = document.querySelectorAll('.ruler-mark');
         if (marks.length === 4) {
             marks[0].textContent = `${Math.round(maxRulerHeight * 0.8)} سم`;
@@ -496,19 +440,15 @@ document.addEventListener('DOMContentLoaded', () => {
             marks[3].textContent = `${Math.round(maxRulerHeight * 0.2)} سم`;
         }
 
-        // Calculate heights percentages relative to maxRulerHeight
         const pct1 = Math.min((height1 / maxRulerHeight) * 100, 100);
         const pct2 = Math.min((height2 / maxRulerHeight) * 100, 100);
 
-        // Apply heights to containers
         avWrap1.style.height = `${pct1}%`;
         avWrap2.style.height = `${pct2}%`;
 
-        // Calculate difference
         const diff = Math.abs(height1 - height2);
         diffValue.textContent = `${diff} سم`;
 
-        // Render the height difference line
         const shortPct = Math.min(pct1, pct2);
         const tallPct = Math.max(pct1, pct2);
         const diffPct = tallPct - shortPct;
@@ -521,7 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
             diffIndicator.style.height = `${diffPct}%`;
         }
 
-        // Fun Fact Text Generator
         let funText = '';
         const tallerName = height1 > height2 ? name1 : name2;
         const shorterName = height1 > height2 ? name2 : name1;
@@ -549,7 +488,6 @@ document.addEventListener('DOMContentLoaded', () => {
         heightFunText.innerHTML = funText;
     }
 
-    // Attach listeners to Height form inputs
     [hName1Input, hHeight1Input, hName2Input, hHeight2Input, hCompareType, hHairColor1, hShirtColor1, hHairColor2, hShirtColor2].forEach(elem => {
         if (elem) elem.addEventListener('input', updateHeightComparison);
     });
@@ -558,7 +496,6 @@ document.addEventListener('DOMContentLoaded', () => {
         radio.addEventListener('change', updateHeightComparison);
     });
 
-    // Run first height check
     updateHeightComparison();
 
     /* ==========================================
@@ -590,6 +527,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function getPreciseAgeDifference(date1, date2) {
         let d1 = new Date(date1);
         let d2 = new Date(date2);
+
+        if (isNaN(d1.getTime()) || isNaN(d2.getTime())) {
+            return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+        }
 
         if (d1 > d2) {
             let temp = d1;
@@ -632,11 +573,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function getNextBirthdayCountdown(birthDateString, timeString) {
         const now = new Date();
         const birthDate = new Date(birthDateString);
+        if (isNaN(birthDate.getTime())) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
         let nextBday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
 
         if (timeString) {
             const [h, m] = timeString.split(':');
-            nextBday.setHours(parseInt(h), parseInt(m), 0, 0);
+            nextBday.setHours(parseInt(h) || 0, parseInt(m) || 0, 0, 0);
         } else {
             nextBday.setHours(0, 0, 0, 0);
         }
@@ -672,11 +615,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const d1 = new Date(fullDateStr1);
         const d2 = new Date(fullDateStr2);
 
-        // Update labels
+        if (isNaN(d1.getTime()) || isNaN(d2.getTime())) {
+            ageLeaderText.textContent = "الرجاء التحقق من صحة صياغة التاريخ والوقت.";
+            return;
+        }
+
         bdayPersonName1.textContent = name1;
         bdayPersonName2.textContent = name2;
 
-        // Determine who is older
         let leaderText = '';
         if (d1.getTime() === d2.getTime()) {
             leaderText = `يا للمصادفة الرائعة! <b>${name1}</b> و <b>${name2}</b> ولدا في نفس اللحظة والوقت تماماً! 🌟`;
@@ -687,15 +633,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         ageLeaderText.innerHTML = leaderText;
 
-        // Clear existing interval to prevent overlapping timers
         if (ageIntervalId) {
             clearInterval(ageIntervalId);
             ageIntervalId = null;
         }
 
-        // Define ticking update
         function tick() {
-            // 1. Calculate static/precise difference
             const diff = getPreciseAgeDifference(fullDateStr1, fullDateStr2);
             diffYearsSpan.textContent = diff.years;
             diffMonthsSpan.textContent = diff.months;
@@ -704,7 +647,6 @@ document.addEventListener('DOMContentLoaded', () => {
             diffMinutesSpan.textContent = diff.minutes;
             diffSecondsSpan.textContent = diff.seconds;
 
-            // 2. Birthday countdowns
             const countdown1 = getNextBirthdayCountdown(birth1, time1);
             const countdown2 = getNextBirthdayCountdown(birth2, time2);
 
@@ -712,28 +654,14 @@ document.addEventListener('DOMContentLoaded', () => {
             bdayTimer2.innerHTML = `باقي <span>${countdown2.days}</span> يوم و <span>${countdown2.hours}</span> ساعة و <span>${countdown2.minutes}</span> دقيقة و <span>${countdown2.seconds}</span> ثانية`;
         }
 
-        // Run initial tick and start interval
         tick();
         ageIntervalId = setInterval(tick, 1000);
-
-        // Stop interval when tab is hidden (Page Visibility API)
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                if (ageIntervalId) { clearInterval(ageIntervalId); ageIntervalId = null; }
-            } else {
-                if (ageIntervalId === null && aBirth1Input.value && aBirth2Input.value) {
-                    tick();
-                    ageIntervalId = setInterval(tick, 1000);
-                }
-            }
-        }, { once: false });
     }
 
     [aName1Input, aBirth1Input, aTime1Input, aName2Input, aBirth2Input, aTime2Input].forEach(input => {
         input.addEventListener('input', updateAgeComparison);
     });
 
-    // Run first calculation
     updateAgeComparison();
 
     /* ==========================================
@@ -753,7 +681,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const chemStatus = document.getElementById('chem-status');
     const chemDesc = document.getElementById('chem-desc');
 
-    // Simple deterministic string hashing algorithm
+    const btnOpenCookie = document.getElementById('btn-open-cookie');
+    const fortuneText = document.getElementById('fortune-text');
+    const fortuneWidget = document.getElementById('fortune-widget');
+
+    const CUTE_CHALLENGES = [
+        "اصنعا كوباً من الشاي أو القهوة معاً وتحدثا عن أول انطباع بينكما! ☕",
+        "تبادلا الرموز التعبيرية (Emojis) الأكثر تعبيراً عن مشاعركما الآن! 🌸",
+        "اكتبا رسالة ورقية قصيرة وسرية وأخفياها في جيب الآخر ليقرأها لاحقاً! ✉️",
+        "تحدي التحديق! انظرا في عيني بعضكما لمدة 30 ثانية دون أي ابتسامة! 👀",
+        "شاركوا أغنية مفضلة وهادئة واستمعا إليها معاً في نفس اللحظة! 🎵",
+        "التقطا صورة سيلفي مضحكة جداً وعفوية واحتفظا بها للذكرى السعيدة! 📸",
+        "اذكرا ثلاثة أشياء ممتعة ولطيفة تعجبكما في طباع الطرف الآخر! 💫"
+    ];
+
     function calculateHash(str) {
         let hash = 0;
         for (let i = 0; i < str.length; i++) {
@@ -772,33 +713,24 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Transition: Idle -> Loading
         chemIdle.classList.add('hidden');
         chemResult.classList.add('hidden');
         chemLoading.classList.remove('hidden');
 
-        // Simulate reading energy for 2 seconds
         setTimeout(() => {
-            // Calculate deterministic score
-            const combinedString = [name1, name2].sort().join(''); // sorted so Ahmad+Sarah = Sarah+Ahmad
+            const combinedString = [name1, name2].sort().join('');
             const hash = calculateHash(combinedString);
 
-            // Map score to a lovely range (55% to 99%)
             const minScore = 55;
             const maxScore = 99;
             const score = minScore + (hash % (maxScore - minScore + 1));
 
-            // Setup circular progress: circumference is 2 * PI * r = 2 * 3.14159 * 40 = 251.2
             const circumference = 251.2;
             const offset = circumference - (score / 100) * circumference;
 
-            // Render percentage values
             chemPercentage.textContent = `${score}%`;
-
-            // Trigger circular progress transition
             chemProgress.style.strokeDashoffset = offset;
 
-            // Setup text responses
             let statusText = '';
             let descText = '';
 
@@ -822,18 +754,38 @@ document.addEventListener('DOMContentLoaded', () => {
             chemStatus.textContent = statusText;
             chemDesc.textContent = descText;
 
-            // Transition: Loading -> Result
+            // Reset fortune cookie text
+            fortuneText.textContent = "انقر على البسكوتة لاستخراج تحدي اليوم اللطيف معاً! 🥠";
+            btnOpenCookie.classList.remove('hidden');
+
             chemLoading.classList.add('hidden');
             chemResult.classList.remove('hidden');
             playChime();
 
-            // Confetti for high scores
             if (score >= 80) launchConfetti();
 
         }, 2000);
     });
 
-    // Share chemistry result
+    // Fortune Cookie Interaction
+    if (btnOpenCookie) {
+        btnOpenCookie.addEventListener('click', () => {
+            playClick();
+            // Trigger animation
+            fortuneWidget.classList.add('cookie-shake');
+            fortuneWidget.addEventListener('animationend', () => {
+                fortuneWidget.classList.remove('cookie-shake');
+            }, { once: true });
+
+            setTimeout(() => {
+                const randIndex = Math.floor(Math.random() * CUTE_CHALLENGES.length);
+                fortuneText.innerHTML = `🎉 <b>تحدي اليوم:</b> ${CUTE_CHALLENGES[randIndex]}`;
+                btnOpenCookie.classList.add('hidden');
+                playTone(800, 'triangle', 0.15, 0.05);
+            }, 300);
+        });
+    }
+
     const btnShareChem = document.getElementById('btn-share-chem');
     if (btnShareChem) {
         btnShareChem.addEventListener('click', () => {
@@ -848,13 +800,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnRetryChem.addEventListener('click', () => {
         playClick();
-        // Reset inputs and state
         cName1Input.value = '';
         cName2Input.value = '';
         chemResult.classList.add('hidden');
         chemIdle.classList.remove('hidden');
-
-        // Reset stroke offset
         chemProgress.style.strokeDashoffset = '251.2';
     });
 
@@ -896,16 +845,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     function getZodiac(dateStr) {
-        if (!dateStr) return ZODIACS[3]; // Fallback to Aries
+        if (!dateStr) return ZODIACS[3];
         const date = new Date(dateStr);
-        const month = date.getMonth() + 1; // 1-12
+        const month = date.getMonth() + 1;
         const day = date.getDate();
 
         for (let z of ZODIACS) {
             const [startM, startD] = z.start;
             const [endM, endD] = z.end;
 
-            // Handle wrap-around for Capricorn (Dec-Jan)
             if (startM > endM) {
                 if ((month === startM && day >= startD) || (month === endM && day <= endD) || (month < endM) || (month > startM)) {
                     return z;
@@ -916,14 +864,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         }
-        return ZODIACS[0]; // fallback
+        return ZODIACS[0];
     }
 
     function getElementCompatibility(elem1, elem2) {
         const e1 = elem1.split(' ')[0];
         const e2 = elem2.split(' ')[0];
 
-        // Same elements
         if (e1 === e2) return { score: 92, text: 'نفس الطبيعة تجعل التفاهم تلقائياً وسريعاً جداً!' };
 
         const combinations = {
@@ -940,11 +887,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'ترابي': { 'هوائي': { score: 65, text: 'العقلانية والحرية الفكرية. تفكير هادئ يتلاقى مع طموح متطاير، يحتاجان لأرضية مشتركة.' } }
         };
 
-        // Check combination
         if (combinations[e1] && combinations[e1][e2]) return combinations[e1][e2];
         if (combinations[e2] && combinations[e2][e1]) return combinations[e2][e1];
 
-        // Default fallback
         return { score: 75, text: 'توازن جيد بين العاطفة والعقل. يتطلبان القليل من التفاهم والانسجام.' };
     }
 
@@ -955,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const birth2 = zBirth2Input.value;
 
         if (!birth1 || !birth2) {
-            zMatchTitle.textContent = "الرجاء إدخال التواريخ لتمثيل الأبراج.";
+            zMatchTitle.textContent = "الرجاء إدخال التواريخ لتمثيل الأبراض.";
             zMatchText.textContent = "ستظهر هنا نتائج المقارنة والتوافق الفلكي بين البرجين بعد ملء البيانات.";
             return;
         }
@@ -963,7 +908,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const z1 = getZodiac(birth1);
         const z2 = getZodiac(birth2);
 
-        // Update UI
         zSym1.textContent = z1.symbol;
         zNameLbl1.textContent = `برج ${z1.name}`;
         zElem1.textContent = z1.element;
@@ -974,11 +918,9 @@ document.addEventListener('DOMContentLoaded', () => {
         zElem2.textContent = z2.element;
         zOwner2.textContent = name2;
 
-        // Calculate compatibility
         const comp = getElementCompatibility(z1.element, z2.element);
         zScore.textContent = `${comp.score}%`;
 
-        // Update descriptions
         zMatchTitle.textContent = `${z1.name} و ${z2.name}: علاقة ${z1.element.split(' ')[0]} و ${z2.element.split(' ')[0]}`;
 
         let desc = `${comp.text} برج ${z1.name} يتميز بصفاته الفريدة التي تتفاعل مع صفات برج ${z2.name}. `;
@@ -989,10 +931,267 @@ document.addEventListener('DOMContentLoaded', () => {
         zMatchText.textContent = desc;
     }
 
-    // Run first zodiac check
     updateZodiacComparison();
 
-    // Zodiac export button
+    /* ==========================================
+       CARD EXPORT SYSTEM (CANVAS - HIGH DPI SUPPORT & AVATARS)
+       ========================================== */
+    function loadSvgToImage(svgString, hairColor, shirtColor, isDark) {
+        return new Promise((resolve) => {
+            // Modify dynamic colors in SVG string
+            let processed = svgString
+                .replace(/class="av-hair"/g, `class="av-hair" fill="${hairColor}"`)
+                .replace(/class="av-shirt"/g, `class="av-shirt" fill="${shirtColor}"`);
+
+            if (isDark) {
+                processed = processed.replace(/class="av-skin"/g, `class="av-skin" fill="#ffd0bb"`);
+            }
+
+            const svgBlob = new Blob([processed], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+            const img = new Image();
+            img.onload = function() {
+                resolve({ img, url });
+            };
+            img.src = url;
+        });
+    }
+
+    // High-DPI Setup helper
+    function getScaledCanvasCtx(width, height) {
+        const canvas = document.createElement('canvas');
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        return { canvas, ctx };
+    }
+
+    async function exportCard(title, subtitle, mainResult, secondaryResult, descText, optAvatars = null) {
+        // High resolution sizing
+        const width = 800;
+        const height = 900;
+        const { canvas, ctx } = getScaledCanvasCtx(width, height);
+
+        const isDark = document.body.classList.contains('dark-theme');
+
+        // Background
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        if (isDark) {
+            grad.addColorStop(0, '#100a1c');
+            grad.addColorStop(0.5, '#150d26');
+            grad.addColorStop(1, '#08060d');
+        } else {
+            grad.addColorStop(0, '#ffeef4');
+            grad.addColorStop(0.5, '#f4e8ff');
+            grad.addColorStop(1, '#eaf0ff');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Glassmorphic Inner Box
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(40, 40, width - 80, height - 80);
+
+        ctx.fillStyle = isDark ? 'rgba(28, 20, 48, 0.65)' : 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath();
+        ctx.roundRect(40, 40, width - 80, height - 80, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        // Branding
+        ctx.fillStyle = '#ff5e97';
+        ctx.font = 'bold 36px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillText('ثُنَائِيّ 💖', width / 2, 95);
+
+        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
+        ctx.font = '500 17px Tajawal, sans-serif';
+        ctx.fillText('عالم التفاعلات اللطيفة والمسلية بين القلوب', width / 2, 125);
+
+        // Separator
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(138, 94, 245, 0.15)';
+        ctx.beginPath();
+        ctx.moveTo(100, 155);
+        ctx.lineTo(width - 100, 155);
+        ctx.stroke();
+
+        // Title
+        ctx.fillStyle = isDark ? '#ff76a9' : '#ff5e97';
+        ctx.font = 'bold 34px Cairo, sans-serif';
+        ctx.fillText(title, width / 2, 210);
+
+        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
+        ctx.font = '600 22px Tajawal, sans-serif';
+        ctx.fillText(subtitle, width / 2, 255);
+
+        // Render dynamic customized avatars if provided
+        if (optAvatars && optAvatars.length > 0) {
+            const avY = 300;
+            const avW = 120;
+            const avH = 216;
+
+            if (optAvatars.length === 2) {
+                // Drawing P1 Avatar
+                const p1Data = optAvatars[0];
+                const p1Res = await loadSvgToImage(AVATAR_SVGS[p1Data.gender], p1Data.hair, p1Data.shirt, isDark);
+                ctx.drawImage(p1Res.img, width / 2 - 160, avY, avW, avH);
+                URL.revokeObjectURL(p1Res.url);
+
+                // Drawing P2 Avatar
+                const p2Data = optAvatars[1];
+                if (p2Data.gender !== 'object') {
+                    const p2Res = await loadSvgToImage(AVATAR_SVGS[p2Data.gender], p2Data.hair, p2Data.shirt, isDark);
+                    ctx.drawImage(p2Res.img, width / 2 + 40, avY, avW, avH);
+                    URL.revokeObjectURL(p2Res.url);
+                } else {
+                    // It is a funny object emoji
+                    ctx.font = '72px Arial';
+                    ctx.fillText(p2Data.emoji, width / 2 + 100, avY + 110);
+                }
+            } else if (optAvatars.length === 1) {
+                // Single Avatar in the middle
+                const p1Data = optAvatars[0];
+                const p1Res = await loadSvgToImage(AVATAR_SVGS[p1Data.gender], p1Data.hair, p1Data.shirt, isDark);
+                ctx.drawImage(p1Res.img, width / 2 - 60, avY, avW, avH);
+                URL.revokeObjectURL(p1Res.url);
+            }
+        }
+
+        // Main Result Box/Circle
+        const centerX = width / 2;
+        const centerY = optAvatars ? 600 : 440;
+        const radius = 80;
+
+        ctx.strokeStyle = '#8a5ef5';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? 'rgba(157, 118, 255, 0.15)' : 'rgba(138, 94, 245, 0.08)';
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ff5e97';
+        ctx.font = 'bold 40px Cairo, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mainResult, centerX, centerY - 10);
+
+        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
+        ctx.font = '700 16px Tajawal, sans-serif';
+        ctx.fillText(secondaryResult, centerX, centerY + 25);
+        ctx.textBaseline = 'alphabetic';
+
+        // Description Box
+        const descBoxY = optAvatars ? 710 : 560;
+        ctx.fillStyle = isDark ? 'rgba(255, 118, 169, 0.06)' : 'rgba(255, 94, 151, 0.04)';
+        ctx.strokeStyle = '#ff5e97';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(80, descBoxY, width - 160, 130, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
+        ctx.font = '600 18px Tajawal, sans-serif';
+        wrapText(ctx, descText, width / 2, descBoxY + 45, width - 200, 28);
+
+        // Trigger Download
+        const link = document.createElement('a');
+        link.download = `${title.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const cleanText = text.replace(/<\/?[^>]+(>|$)/g, "");
+        const words = cleanText.split(' ');
+        let line = '';
+        let currentY = y;
+
+        for (let n = 0; n < words.length; n++) {
+            let testLine = line + words[n] + ' ';
+            let metrics = ctx.measureText(testLine);
+            let testWidth = metrics.width;
+            if (testWidth > maxWidth && n > 0) {
+                ctx.direction = 'rtl';
+                ctx.fillText(line, x, currentY);
+                line = words[n] + ' ';
+                currentY += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        ctx.direction = 'rtl';
+        ctx.fillText(line, x, currentY);
+    }
+
+    // Export buttons with SVG Avatar support!
+    const btnExportHeight = document.getElementById('btn-export-height');
+    if (btnExportHeight) {
+        btnExportHeight.addEventListener('click', () => {
+            playClick();
+            const name1 = hName1Input.value.trim() || 'الشخص الأول';
+            const compareType = hCompareType.value;
+            let name2 = '';
+            let subtitle = '';
+            const avList = [];
+
+            const p1Gender = document.querySelector('input[name="h-gender1"]:checked').value;
+            avList.push({
+                gender: p1Gender,
+                hair: hHairColor1.value,
+                shirt: hShirtColor1.value
+            });
+            
+            if (compareType === 'person2') {
+                name2 = hName2Input.value.trim() || 'الشخص الثاني';
+                subtitle = `مقارنة الطول بين ${name1} و ${name2}`;
+                
+                const p2Gender = document.querySelector('input[name="h-gender2"]:checked').value;
+                avList.push({
+                    gender: p2Gender,
+                    hair: hHairColor2.value,
+                    shirt: hShirtColor2.value
+                });
+            } else {
+                const obj = FUNNY_OBJECTS[compareType];
+                name2 = obj.name;
+                subtitle = `مقارنة طول ${name1} مع ${name2}`;
+                avList.push({
+                    gender: 'object',
+                    emoji: obj.emoji
+                });
+            }
+
+            const mainResult = diffValue.textContent;
+            const secondaryResult = 'فرق الطول';
+            const desc = heightFunText.textContent;
+            exportCard('بطاقة فرق الطول 📐', subtitle, mainResult, secondaryResult, desc, avList);
+        });
+    }
+
+    const btnExportChem = document.getElementById('btn-export-chem');
+    if (btnExportChem) {
+        btnExportChem.addEventListener('click', () => {
+            playClick();
+            const name1 = cName1Input.value.trim() || 'الطرف الأول';
+            const name2 = cName2Input.value.trim() || 'الطرف الثاني';
+            const mainResult = chemPercentage.textContent;
+            const secondaryResult = chemStatus.textContent;
+            const desc = chemDesc.textContent;
+            exportCard('بطاقة كيمياء الأسماء 🧪', `مدى التوافق الكيميائي بين ${name1} و ${name2}`, mainResult, secondaryResult, desc);
+        });
+    }
+
     const btnExportZodiac = document.getElementById('btn-export-zodiac');
     if (btnExportZodiac) {
         btnExportZodiac.addEventListener('click', () => {
@@ -1012,7 +1211,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Zodiac share button
     const btnShareZodiac = document.getElementById('btn-share-zodiac');
     if (btnShareZodiac) {
         btnShareZodiac.addEventListener('click', () => {
@@ -1027,7 +1225,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Height share button
     const btnShareHeight = document.getElementById('btn-share-height');
     if (btnShareHeight) {
         btnShareHeight.addEventListener('click', () => {
@@ -1043,189 +1240,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       CARD EXPORT SYSTEM (CANVAS)
-       ========================================== */
-    function exportCard(title, subtitle, mainResult, secondaryResult, descText) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 800;
-        canvas.height = 800;
-        const ctx = canvas.getContext('2d');
-
-        // Determine if dark theme is active
-        const isDark = document.body.classList.contains('dark-theme');
-
-        // Gradient Background
-        const grad = ctx.createLinearGradient(0, 0, 800, 800);
-        if (isDark) {
-            grad.addColorStop(0, '#100a1c');
-            grad.addColorStop(0.5, '#150d26');
-            grad.addColorStop(1, '#08060d');
-        } else {
-            grad.addColorStop(0, '#ffeef4');
-            grad.addColorStop(0.5, '#f4e8ff');
-            grad.addColorStop(1, '#eaf0ff');
-        }
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 800, 800);
-
-        // Glassmorphic Inner Card Border
-        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.6)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(40, 40, 720, 720);
-
-        // Draw Card Background
-        ctx.fillStyle = isDark ? 'rgba(28, 20, 48, 0.6)' : 'rgba(255, 255, 255, 0.45)';
-        ctx.beginPath();
-        ctx.roundRect(40, 40, 720, 720, 24);
-        ctx.fill();
-        ctx.stroke();
-
-        // Brand Logo
-        ctx.fillStyle = '#ff5e97';
-        ctx.font = 'bold 36px Cairo, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.direction = 'rtl';
-        ctx.fillText('ثُنَائِيّ 💖', 400, 100);
-
-        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
-        ctx.font = '500 18px Tajawal, sans-serif';
-        ctx.fillText('عالم التفاعلات اللطيفة والمسلية بين القلوب', 400, 130);
-
-        // Separator
-        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(138, 94, 245, 0.15)';
-        ctx.beginPath();
-        ctx.moveTo(100, 160);
-        ctx.lineTo(700, 160);
-        ctx.stroke();
-
-        // Card Title
-        ctx.fillStyle = isDark ? '#ff76a9' : '#ff5e97';
-        ctx.font = 'bold 38px Cairo, sans-serif';
-        ctx.fillText(title, 400, 220);
-
-        // Subtitle (Names etc)
-        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
-        ctx.font = '600 24px Tajawal, sans-serif';
-        ctx.fillText(subtitle, 400, 270);
-
-        // Main Result Circle/Box
-        const centerX = 400;
-        const centerY = 430;
-        const radius = 90;
-
-        // Circle outline
-        ctx.strokeStyle = '#8a5ef5';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Circle Fill
-        ctx.fillStyle = isDark ? 'rgba(157, 118, 255, 0.15)' : 'rgba(138, 94, 245, 0.1)';
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Main Result Text inside Circle
-        ctx.fillStyle = '#ff5e97';
-        ctx.font = 'bold 46px Cairo, sans-serif';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(mainResult, centerX, centerY - 10);
-
-        // Secondary Result label inside Circle
-        ctx.fillStyle = isDark ? '#a499b8' : '#786b88';
-        ctx.font = '700 18px Tajawal, sans-serif';
-        ctx.fillText(secondaryResult, centerX, centerY + 25);
-        ctx.textBaseline = 'alphabetic'; // reset
-
-        // Description Box
-        ctx.fillStyle = isDark ? 'rgba(255, 118, 169, 0.08)' : 'rgba(255, 94, 151, 0.05)';
-        ctx.strokeStyle = '#ff5e97';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(80, 560, 640, 140, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        // Description Text (wrap lines)
-        ctx.fillStyle = isDark ? '#e6e0f2' : '#3a2e4c';
-        ctx.font = '600 20px Tajawal, sans-serif';
-        wrapText(ctx, descText, 400, 605, 580, 30);
-
-        // Download trigger
-        const link = document.createElement('a');
-        link.download = `${title.replace(/\s+/g, '_')}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-    }
-
-    // Canvas Text wrapping helper
-    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-        const cleanText = text.replace(/<\/?[^>]+(>|$)/g, "");
-        const words = cleanText.split(' ');
-        let line = '';
-        let currentY = y;
-
-        for (let n = 0; n < words.length; n++) {
-            let testLine = line + words[n] + ' ';
-            let metrics = ctx.measureText(testLine);
-            let testWidth = metrics.width;
-            if (testWidth > maxWidth && n > 0) {
-                ctx.direction = 'rtl'; // ensure RTL for every line
-                ctx.fillText(line, x, currentY);
-                line = words[n] + ' ';
-                currentY += lineHeight;
-            } else {
-                line = testLine;
-            }
-        }
-        ctx.direction = 'rtl';
-        ctx.fillText(line, x, currentY);
-    }
-
-    // Export button listeners
-    const btnExportHeight = document.getElementById('btn-export-height');
-    if (btnExportHeight) {
-        btnExportHeight.addEventListener('click', () => {
-            playClick();
-            const name1 = hName1Input.value.trim() || 'الشخص الأول';
-            const compareType = hCompareType.value;
-            let name2 = '';
-            let subtitle = '';
-            
-            if (compareType === 'person2') {
-                name2 = hName2Input.value.trim() || 'الشخص الثاني';
-                subtitle = `مقارنة الطول بين ${name1} و ${name2}`;
-            } else {
-                name2 = FUNNY_OBJECTS[compareType].name;
-                subtitle = `مقارنة طول ${name1} مع ${name2}`;
-            }
-
-            const mainResult = diffValue.textContent;
-            const secondaryResult = 'فرق الطول';
-            const desc = heightFunText.textContent;
-            exportCard('بطاقة فرق الطول 📐', subtitle, mainResult, secondaryResult, desc);
-        });
-    }
-
-    const btnExportChem = document.getElementById('btn-export-chem');
-    if (btnExportChem) {
-        btnExportChem.addEventListener('click', () => {
-            playClick();
-            const name1 = cName1Input.value.trim() || 'الطرف الأول';
-            const name2 = cName2Input.value.trim() || 'الطرف الثاني';
-            const mainResult = chemPercentage.textContent;
-            const secondaryResult = chemStatus.textContent;
-            const desc = chemDesc.textContent;
-            exportCard('بطاقة كيمياء الأسماء 🧪', `مدى التوافق الكيميائي بين ${name1} و ${name2}`, mainResult, secondaryResult, desc);
-        });
-    }
-
-
-    /* ==========================================
        TRIVIA QUIZ GAME LOGIC
        ========================================== */
-    // Full question pool — 5 random questions will be picked each game
     const ALL_QUIZ_QUESTIONS = [
         {
             id: 1,
@@ -1289,21 +1305,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    // Pick 5 random non-repeating questions from pool
     function pickRandomQuestions(count = 5) {
         const shuffled = [...ALL_QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
         return shuffled.slice(0, count);
     }
 
-    let quizState = 'setup'; // setup, answering, transition, guessing, result
+    let quizState = 'setup';
     let player1Name = 'المُجيب';
     let player2Name = 'المُخمّن';
     let currentQuestionIndex = 0;
     let player1Answers = [];
     let player2Guesses = [];
     let correctCount = 0;
-    let QUIZ_QUESTIONS = []; // active questions for current game
-    let scoreCalculated = false; // guard against recalculating
+    let QUIZ_QUESTIONS = [];
+    let scoreCalculated = false;
 
     const quizSetupCard = document.getElementById('quiz-setup-card');
     const quizGameCard = document.getElementById('quiz-game-card');
@@ -1332,7 +1347,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const quizTransitionTitle = document.getElementById('quiz-transition-title');
 
     function updateQuizUI() {
-        // Hide all states
         [stateIdle, stateQuestions, stateTransition, stateResult].forEach(el => el.classList.add('hidden'));
 
         if (quizState === 'setup') {
@@ -1377,7 +1391,6 @@ document.addEventListener('DOMContentLoaded', () => {
             stateResult.classList.remove('hidden');
             quizProgressFill.style.width = '100%';
 
-            // Only calculate & animate once per game
             if (!scoreCalculated) {
                 scoreCalculated = true;
                 calculateScore();
@@ -1406,7 +1419,6 @@ document.addEventListener('DOMContentLoaded', () => {
             currentQuestionIndex++;
             updateQuizUI();
         } else {
-            // Finished P1 answering
             quizState = 'transition';
             currentQuestionIndex = 0;
             updateQuizUI();
@@ -1419,7 +1431,6 @@ document.addEventListener('DOMContentLoaded', () => {
             currentQuestionIndex++;
             updateQuizUI();
         } else {
-            // Finished guessing
             quizState = 'result';
             updateQuizUI();
         }
@@ -1457,7 +1468,6 @@ document.addEventListener('DOMContentLoaded', () => {
         quizResultStatus.textContent = status;
         quizResultDesc.textContent = desc;
 
-        // Render answer review breakdown
         const reviewList = document.getElementById('quiz-review-list');
         if (reviewList) {
             reviewList.innerHTML = '';
@@ -1488,7 +1498,6 @@ document.addEventListener('DOMContentLoaded', () => {
             player1Name = qName1Input.value.trim() || 'الطرف الأول';
             player2Name = qName2Input.value.trim() || 'الطرف الثاني';
 
-            // Pick fresh random questions for this game
             QUIZ_QUESTIONS = pickRandomQuestions(5);
 
             quizState = 'answering';
@@ -1531,7 +1540,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initialize Quiz layout
     updateQuizUI();
-}); // End of DOMContentLoaded  event listener
-//   --------------------------------------------    ------------------------
+});

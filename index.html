@@ -34,9 +34,13 @@
                 <!-- Glowing Self-Contained SVG Logo (No external dependencies) -->
                 <div id="app-logo" class="logo-svg-wrap">
                     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
-                        <circle cx="38" cy="50" r="28" fill="none" stroke="var(--primary)" stroke-width="8" opacity="0.85" />
-                        <circle cx="62" cy="50" r="28" fill="none" stroke="var(--secondary)" stroke-width="8" opacity="0.85" />
-                        <path d="M50 42c-2.5-4-8-4-10.5-.5-2.5 3.5.5 8.5 10.5 14.5 10-6 13-11 10.5-14.5-2.5-3.5-8-3.5-10.5.5z" fill="var(--primary)" />
+                        <circle cx="38" cy="50" r="28" fill="none" stroke="var(--primary)" stroke-width="8"
+                            opacity="0.85" />
+                        <circle cx="62" cy="50" r="28" fill="none" stroke="var(--secondary)" stroke-width="8"
+                            opacity="0.85" />
+                        <path
+                            d="M50 42c-2.5-4-8-4-10.5-.5-2.5 3.5.5 8.5 10.5 14.5 10-6 13-11 10.5-14.5-2.5-3.5-8-3.5-10.5.5z"
+                            fill="var(--primary)" />
                     </svg>
                 </div>
                 <div class="logo-text">
@@ -399,14 +403,13 @@
                 </div>
             </section>
 
-            <!-- TAB: NAME CHEMISTRY -->
+           <!-- TAB: NAME CHEMISTRY -->
             <section id="tab-chemistry" class="tab-panel">
                 <div class="panel-layout">
                     <!-- Inputs Form -->
                     <div class="panel-inputs glass-card">
                         <h2 class="card-title">🧪 مقياس كيمياء الأسماء</h2>
-                        <p class="card-subtitle">الأسماء تحمل أسرارها وطاقاتها الخاصة. أدخل اسمين لترى مدى الكيمياء
-                            والتوافق الروحي بينكما!</p>
+                        <p class="card-subtitle">الأسماء تحمل أسرارها وطاقاتها الخاصة. أدخل اسمين لترى مدى الكيمياء والتوافق الروحي بينكما!</p>
 
                         <div class="chemistry-form">
                             <div class="chemistry-inputs">
@@ -437,8 +440,7 @@
                                 <div class="heart-bubble bubble-1">💖</div>
                                 <div class="heart-bubble bubble-2">🌸</div>
                                 <div class="heart-bubble bubble-3">✨</div>
-                                <svg class="flask-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2">
+                                <svg class="flask-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M6 3h12M12 3v11M10 3v11M10 21h4c2.8 0 5-2.2 5-5v-2H5v2c0 2.8 2.2 5 5 5Z" />
                                 </svg>
                             </div>
@@ -471,14 +473,18 @@
 
                             <div class="result-feedback">
                                 <h3 id="chem-status">توافق كيميائي خارق! 🔥</h3>
-                                <p id="chem-desc">طاقة اسمائكما متناغمة للغاية وتظهر إمكانيات مذهلة لبناء علاقة مليئة
-                                    بالمرح والتفاهم المتبادل.</p>
+                                <p id="chem-desc">طاقة اسمائكما متناغمة للغاية وتظهر إمكانيات مذهلة لبناء علاقة مليئة بالمرح والتفاهم المتبادل.</p>
                             </div>
 
-                            <div class="result-action-group"
-                                style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 15px;">
-                                <button id="btn-export-chem" class="btn-primary"
-                                    style="width: 100%; padding: 12px; font-size: 0.95rem;">
+                            <!-- New Interactive Element: Fortune Cookie/Daily Challenge -->
+                            <div class="fortune-cookie-widget" id="fortune-widget">
+                                <div class="cookie-header">🥠 بسكوتة الحظ والتحدي الثنائي:</div>
+                                <div class="cookie-content" id="fortune-text">انقر على البسكوتة لاستخراج تحدي اليوم اللطيف معاً!</div>
+                                <button id="btn-open-cookie" class="btn-cookie-action">افتح البسكوتة! ✨</button>
+                            </div>
+
+                            <div class="result-action-group" style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; margin-top: 15px;">
+                                <button id="btn-export-chem" class="btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;">
                                     <span>تحميل بطاقة التوافق 📸</span>
                                 </button>
                                 <div style="display: flex; gap: 10px; width: 100%;">
@@ -567,7 +573,8 @@
 
                         <!-- Zodiac Export & Share Buttons -->
                         <div style="display: flex; gap: 10px; margin-top: 8px;">
-                            <button id="btn-export-zodiac" class="btn-primary" style="flex:1; padding: 12px; font-size: 0.9rem;">
+                            <button id="btn-export-zodiac" class="btn-primary"
+                                style="flex:1; padding: 12px; font-size: 0.9rem;">
                                 <span>تحميل بطاقة الأبراج 📸</span>
                             </button>
                             <button id="btn-share-zodiac" class="btn-share">🔗 مشاركة</button>
@@ -698,7 +705,34 @@
 
         <!-- FOOTER -->
         <footer class="main-footer">
-            <p>صُنِع بكل 💖 وشغف لمشاركة اللحظات الجميلة © 2026 مِنَصَّة ثُنَائِيّ</p>
+            <div class="footer-content">
+
+                <h3>💖 منصة ثنائي</h3>
+
+                <p class="footer-description">
+                    مساحة خاصة لحفظ الذكريات الجميلة، وتوثيق اللحظات التي تستحق أن تبقى للأبد.
+                </p>
+
+                <div class="footer-links">
+                    <a href="#">الرئيسية</a>
+                    <a href="#">قصصنا</a>
+                    <a href="#">ذكرياتنا</a>
+                    <a href="#">تواصل معنا</a>
+                </div>
+
+                <p class="footer-quote">
+                    "بعض اللحظات لا تُنسى، وبعض الأشخاص يصبحون جزءًا من القلب إلى الأبد." 🌷
+                </p>
+                <p class="footer-quote">
+                    "في ثنائي، نحتفل بكل قصة حب، صداقة، وروابط عائلية تجعل الحياة أجمل." 💫
+                </p>
+                <p class="footer-quote">💕 "الذكريات الجميلة قد تمرّ، لكنها لا تغادر القلب أبدًا." 🌷</p>
+
+                <p class="copyright">
+                    © 2026 منصة ثنائي — صُنِعت بكل حب لتجمع الذكريات الجميلة 💕
+                </p>
+
+            </div>
         </footer>
     </div>
 

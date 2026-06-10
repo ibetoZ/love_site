@@ -1690,3 +1690,74 @@ body.dark-theme .glass-select {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(138, 94, 245, 0.3);
 }
+
+/* ==========================================
+   FORTUNE COOKIE & CUTE IMPROVEMENTS
+   ========================================== */
+
+.fortune-cookie-widget {
+    background: var(--input-bg);
+    border: 2px dashed var(--secondary);
+    border-radius: 16px;
+    padding: 16px;
+    width: 100%;
+    margin: 12px 0;
+    text-align: center;
+    box-shadow: var(--shadow-inset);
+    transition: all 0.3s ease;
+    animation: scaleIn 0.4s ease-out;
+}
+
+.cookie-header {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 6px;
+}
+
+.cookie-content {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cookie-action {
+    background: var(--secondary-light);
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-cookie-action:hover {
+    background: var(--secondary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-cookie-action:active {
+    transform: scale(0.98);
+}
+
+/* Shake Animation for Cookie */
+.cookie-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px) rotate(-3deg); }
+    40%, 80% { transform: translateX(6px) rotate(3deg); }
+}
